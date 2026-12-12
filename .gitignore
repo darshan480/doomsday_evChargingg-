@@ -17,3 +17,4 @@ Thumbs.db
 *.joblib
 *.pkl
 detailed_ev_charging_stations (1).csv
+artifacts/.mplconfig/

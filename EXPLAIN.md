@@ -24,3 +24,61 @@ We set up the clean project folder structure and put every single assumption (ho
   **A:** Because our dataset has no live wait times, road speeds, or outage logs. Centralizing every simulated assumption in `config.py` makes the simulation transparent, auditable, and easy to sensitivity-test (for example, changing `ARRIVAL_SHARE` from `0.15` to `0.10` or `0.05`) without touching model or agent logic.
 - **Q: How do you protect API keys on a public repo?**
   **A:** `.env` is listed in `.gitignore`, only `.env.example` with a placeholder is committed, and the chatbot also has a full offline keyword/regex fallback if no API key is present.
+
+---
+
+## Phase 1: Exploratory Data Analysis (EDA) & Data Cleaning
+
+### Real Output
+Ran `python -m src.data.eda` on `detailed_ev_charging_stations.csv` (original file untouched):
+- **Dataset shape & completeness:** 5,000 rows, 17 columns, 0 missing values.
+- **Synthetic ("Random Rd") rows:** 500 rows with `"Random Rd, City N"` addresses and random global coordinates -> flagged `is_fake_city=True` and excluded from `data/city_ev_charging_stations.csv`.
+- **Real city rows:** 4,500 rows across 15 cities (`257` to `324` stations per city).
+- **Distance from city centre:**
+  - Straight-line distance from each city's mean station lat/lon: city medians range from **6.66 km to 11.00 km**, max **18.86 km**.
+  - CSV column `Distance to City (km)`: city medians range from **9.16 km to 10.79 km**, max **20.00 km**.
+- **Availability counts:** `24/7` (1,681), `6:00-22:00` (1,673), `9:00-18:00` (1,646).
+- **Charging capacity levels (kW):** `[22, 50, 150, 350]`.
+- **AC vs kW anomaly:** **2,595** of 3,402 `AC` rows have `Charging Capacity (kW) > 22` -> flagged with `ac_high_kw_flag=True` (not modified).
+- **Usage Stats unpredictability:** Values span **10 to 100** (mean `55.02`, std `26.27`, nearly uniform). 5-fold Random Forest cross-validation R² scores predicting `Usage Stats (avg users/day)` from all other columns: `[-0.0141, -0.0167, -0.0419, -0.0091, 0.001]` (mean **-0.0162**).
+- **Outputs written:** `data/cleaned_ev_charging_stations.csv` (5,000 rows with flags), `data/city_ev_charging_stations.csv` (4,500 real-city rows), `artifacts/eda_summary.json`, and 4 charts in `artifacts/charts/`.
+
+### Plain-Words Explanation
+We inspected the 5,000-row dataset without changing the raw CSV. Every verified fact checked out: 500 rows are fake synthetic addresses, 4,500 rows sit in 15 real cities, 2,595 "AC" chargers paradoxically list >22 kW (which we flag instead of altering), and daily Usage Stats is basically random uniform noise between 10 and 100 (`R² ≈ -0.016`), so building a model to predict usage from station metadata would be meaningless. Because the dataset has no timestamps, session logs, outages, or road networks, we cleanly separate real station facts from our **SIMULATED** demand and wait-time modeling.
+
+### Likely Judge Questions & Answers
+- **Q: Why did you exclude 500 rows instead of keeping all 5,000?**
+  **A:** Those 500 rows have synthetic addresses (`"Random Rd, City N"`) and coordinates scattered randomly across oceans and continents, so including them in city-level demand or spatial routing would corrupt real-city centers and distances.
+- **Q: Why didn't you fix the 2,595 AC chargers with >22 kW capacity?**
+  **A:** In synthetic/scraped benchmark data, altering raw labels without ground truth introduces silent bias. We flag them (`ac_high_kw_flag`) so users and judges see the data quirk transparently while preserving the original dataset integrity.
+- **Q: Why not train an ML model to predict Usage Stats?**
+  **A:** We tested a 5-fold Random Forest regressor and got mean R² = `-0.0162` (worse than predicting the mean), proving Usage Stats is independent uniform noise (`10-100`). So we use Usage Stats as an input demand weight in the simulator rather than pretending to predict it.
+
+---
+
+## Phase 2: Disaster Simulator & Nearest Baseline
+
+### Real Output
+Ran `python -m src.sim.simulator` on **Mumbai** across **20 seeds (0–19)** (all values **SIMULATED**):
+
+| Scenario | Mean Stranded % | Mean Avg Wait (min) | Mean P95 Wait (min) | Mean Failed Stations | Cascade Rounds |
+|---|---:|---:|---:|---:|---:|
+| `normal` | 30.2% | 10.1 | 45.0 | 0.0 | 0.00 |
+| `blackout` | 35.2% | 10.5 | 45.5 | 28.9 | 0.00 |
+| `random_failure` | 32.9% | 10.6 | 45.0 | 31.9 | 0.00 |
+| `evacuation` | 49.3% | 12.1 | 51.1 | 0.0 | 0.00 |
+| `combined` | 54.7% | 12.7 | 51.8 | 57.6 | 0.00 |
+
+Sensitivity to `ARRIVAL_SHARE` on Mumbai `normal` (20 seeds, **SIMULATED**):
+- `ARRIVAL_SHARE = 0.05` -> **10.2%** stranded
+- `ARRIVAL_SHARE = 0.10` -> **21.4%** stranded
+- `ARRIVAL_SHARE = 0.15` -> **30.2%** stranded
+
+### Plain-Words Explanation
+We built `run_scenario(city, scenario, policy, seed, params, return_details)` in `src/sim/simulator.py`. For each city, it generates a rush-hour wave of EV drivers (15% of daily station usage, battery 3%–30%) and simulates five disaster scenarios where station failures depend only on the random seed—never on the routing policy. In the `nearest` baseline, every driver blindly heads to the closest working, open charger within range. Because nearby drivers pile onto popular stations while nearby stations sit empty, ~30.2% of drivers get stranded even on a normal evening, rising to 54.7% under combined blackout + random failures + evacuation.
+
+### Likely Judge Questions & Answers
+- **Q: How closely does your baseline match the expected reference numbers?**
+  **A:** Across 20 seeds in Mumbai, our simulated stranded rates match closely: `normal` 30.2% (ref 30.1%), `blackout` 35.2% (ref 34.5%), `random_failure` 32.9% (ref 32.8%), `evacuation` 49.3% (ref 48.6%), and `combined` 54.7% (ref 55.8%). Sensitivity to `ARRIVAL_SHARE` also matches: 10.2% at 0.05 (ref 10.6%) and 21.4% at 0.10 (ref 20.9%).
+- **Q: Why did you disable permanent overload station-tripping (`ENABLE_OVERLOAD_CASCADE = False`) by default?**
+  **A:** Testing revealed that permanently shutting down every station whose arrivals exceed `1.2 x slots` causes 224/315 Mumbai stations to trip on a normal day (jumping normal stranded % to 66.8%). Instead, turned-away drivers (`wait > 60 min`) are counted as stranded, matching the baseline reference, while overload cascading remains an optional stress-test toggle in `config.py`.

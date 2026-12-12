@@ -54,8 +54,9 @@ EVAC_SHIFT_KM = 6.0           # SIMULATED: drivers move this far in one escape d
 EVAC_SURGE = 1.5              # SIMULATED: demand multiplier during evacuation
 
 # --- cascade (SIMULATED) ---
-CASCADE_THRESHOLD = 1.2       # SIMULATED: station trips if arrivals > threshold x slots
-CASCADE_MAX_ROUNDS = 5        # SIMULATED: max cascading overload rounds per scenario
+ENABLE_OVERLOAD_CASCADE = False # SIMULATED: off by default so nearest matches no-trip baseline; toggleable
+CASCADE_THRESHOLD = 1.2         # SIMULATED: station trips if arrivals > threshold x slots (when cascade enabled)
+CASCADE_MAX_ROUNDS = 5          # SIMULATED: max cascading overload rounds when cascade enabled
 
 # --- route agent & reliability (SIMULATED / heuristic assumptions) ---
 ASSUMED_BATTERY_KWH = 50.0    # SIMULATED: assumed EV pack size for charge-time and cost calculation
