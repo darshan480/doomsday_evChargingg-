@@ -1,0 +1,12 @@
+pandas
+numpy
+scipy
+scikit-learn==1.8.0
+streamlit
+folium
+streamlit-folium
+matplotlib
+seaborn
+joblib
+python-dotenv
+google-genai

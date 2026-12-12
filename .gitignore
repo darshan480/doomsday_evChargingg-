@@ -1,0 +1,19 @@
+# Environments & secrets
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large or generated binary artifacts / duplicate local raw file
+*.joblib
+*.pkl
+detailed_ev_charging_stations (1).csv
