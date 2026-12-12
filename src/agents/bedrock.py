@@ -14,8 +14,8 @@ import config
 from src.sim.simulator import compute_wait_min
 
 
-UNREACHABLE_COST = 1e6
-BATTERY_PRIORITY_WEIGHT = 3.0  # bonus minutes per % below BATTERY_MAX_PCT
+UNREACHABLE_PENALTY = 1e6
+PRIORITY_WAVE_SIZE = 700
 
 
 @dataclass
@@ -86,24 +86,52 @@ def observe(
 
 
 def decide(obs: BedrockObservation) -> tuple[np.ndarray, np.ndarray]:
-    """Solve optimal bipartite assignment via SciPy linear_sum_assignment."""
+    """Solve capacity-aware assignment via SciPy linear_sum_assignment in low-battery waves.
+
+    Sorting candidates by battery_pct ascending gives low-battery drivers priority
+    for scarce reachable slots while keeping each linear_sum_assignment subproblem
+    well-conditioned and fast even when total demand exceeds city slot capacity.
+    """
     if len(obs.candidate_drivers) == 0 or len(obs.slot_station_idx) == 0:
         return np.array([], dtype=int), np.array([], dtype=int)
 
-    d_idx = obs.candidate_drivers
-    s_per_slot = obs.slot_station_idx
+    order = np.argsort(obs.battery_pct[obs.candidate_drivers], kind="mergesort")
+    d_sorted = obs.candidate_drivers[order]
+    avail_slots = np.ones(len(obs.slot_station_idx), dtype=bool)
 
-    # Build (n_candidates x n_slots) cost matrix vectorized
-    slot_travel = obs.travel_min_mat[np.ix_(d_idx, s_per_slot)]
-    slot_reachable = obs.reachable_mat[np.ix_(d_idx, s_per_slot)]
-    battery_bonus = (config.BATTERY_PCT_RANGE[1] - obs.battery_pct[d_idx]) * BATTERY_PRIORITY_WEIGHT
+    assigned_drivers: list[int] = []
+    assigned_stations: list[int] = []
 
-    raw_cost = slot_travel + obs.slot_wait_min[None, :] - battery_bonus[:, None]
-    cost_matrix = np.where(slot_reachable, raw_cost, UNREACHABLE_COST)
+    for start in range(0, len(d_sorted), PRIORITY_WAVE_SIZE):
+        slot_ids = np.where(avail_slots)[0]
+        if len(slot_ids) == 0:
+            break
 
-    row_ind, col_ind = linear_sum_assignment(cost_matrix)
-    valid = cost_matrix[row_ind, col_ind] < (UNREACHABLE_COST * 0.5)
-    return d_idx[row_ind[valid]], s_per_slot[col_ind[valid]]
+        batch = d_sorted[start : start + PRIORITY_WAVE_SIZE]
+        s_per_slot = obs.slot_station_idx[slot_ids]
+        reach = obs.reachable_mat[np.ix_(batch, s_per_slot)]
+
+        has_reach = np.any(reach, axis=1)
+        batch = batch[has_reach]
+        if len(batch) == 0:
+            continue
+        reach = reach[has_reach]
+
+        trav = obs.travel_min_mat[np.ix_(batch, s_per_slot)]
+        cost_matrix = np.where(
+            reach,
+            trav + obs.slot_wait_min[slot_ids][None, :],
+            UNREACHABLE_PENALTY + trav,
+        )
+
+        row_ind, col_ind = linear_sum_assignment(cost_matrix)
+        valid = reach[row_ind, col_ind]
+
+        assigned_drivers.extend(batch[row_ind[valid]].tolist())
+        assigned_stations.extend(s_per_slot[col_ind[valid]].tolist())
+        avail_slots[slot_ids[col_ind[valid]]] = False
+
+    return np.array(assigned_drivers, dtype=int), np.array(assigned_stations, dtype=int)
 
 
 def act(
@@ -179,3 +207,40 @@ def assign_bedrock(
         session_min=session_min,
         max_wait_min=max_wait_min,
     )
+
+
+def _eval_pair(args: tuple[str, str, int]):
+    from src.sim.simulator import run_scenario
+    city, sc, seed = args
+    return sc, run_scenario(city, sc, "nearest", seed=seed), run_scenario(city, sc, "bedrock", seed=seed)
+
+
+if __name__ == "__main__":
+    import time
+    from concurrent.futures import ProcessPoolExecutor
+    from src.sim.simulator import VALID_SCENARIOS
+
+    t0 = time.time()
+    tasks = [("Mumbai", sc, s) for sc in VALID_SCENARIOS for s in range(20)]
+    by_sc = {sc: {"n": [], "b": []} for sc in VALID_SCENARIOS}
+    with ProcessPoolExecutor(max_workers=6) as ex:
+        for sc, nr, br in ex.map(_eval_pair, tasks):
+            by_sc[sc]["n"].append(nr)
+            by_sc[sc]["b"].append(br)
+
+    print("=== PHASE 3: MUMBAI NEAREST vs BEDROCK (20 SEEDS, SIMULATED) ===")
+    for sc in VALID_SCENARIOS:
+        nr = by_sc[sc]["n"]
+        br = by_sc[sc]["b"]
+        ns = np.mean([r["stranded_pct"] for r in nr])
+        bs = np.mean([r["stranded_pct"] for r in br])
+        nw = np.mean([r["avg_wait_min"] for r in nr])
+        bw = np.mean([r["avg_wait_min"] for r in br])
+        np95 = np.mean([r["p95_wait_min"] for r in nr])
+        bp95 = np.mean([r["p95_wait_min"] for r in br])
+        print(
+            f"{sc:15s} | nearest: {ns:5.1f}% str, {nw:4.1f}m avg ({np95:4.1f}m p95) "
+            f"| bedrock: {bs:5.1f}% str, {bw:4.1f}m avg ({bp95:4.1f}m p95) "
+            f"| delta={bs - ns:+5.1f}%"
+        )
+    print(f"Completed 200 simulation runs in {time.time() - t0:.1f}s")

@@ -82,3 +82,49 @@ We built `run_scenario(city, scenario, policy, seed, params, return_details)` in
   **A:** Across 20 seeds in Mumbai, our simulated stranded rates match closely: `normal` 30.2% (ref 30.1%), `blackout` 35.2% (ref 34.5%), `random_failure` 32.9% (ref 32.8%), `evacuation` 49.3% (ref 48.6%), and `combined` 54.7% (ref 55.8%). Sensitivity to `ARRIVAL_SHARE` also matches: 10.2% at 0.05 (ref 10.6%) and 21.4% at 0.10 (ref 20.9%).
 - **Q: Why did you disable permanent overload station-tripping (`ENABLE_OVERLOAD_CASCADE = False`) by default?**
   **A:** Testing revealed that permanently shutting down every station whose arrivals exceed `1.2 x slots` causes 224/315 Mumbai stations to trip on a normal day (jumping normal stranded % to 66.8%). Instead, turned-away drivers (`wait > 60 min`) are counted as stranded, matching the baseline reference, while overload cascading remains an optional stress-test toggle in `config.py`.
+
+---
+
+## Phase 3: BEDROCK Capacity-Aware Assignment Policy
+
+### Real Output
+Ran `python -m src.agents.bedrock` comparing `nearest` vs `bedrock` on **Mumbai** across **20 seeds (0–19)** per scenario (all values **SIMULATED**, 200 simulation runs in 22.1s):
+
+| Scenario | `nearest` Stranded | `bedrock` Stranded | Reduction | `nearest` Avg / P95 Wait | `bedrock` Avg / P95 Wait |
+|---|---:|---:|---:|---:|---:|
+| `normal` | 30.2% | **0.1%** | **-30.1 pp** | 10.1m / 45.0m | **6.8m / 30.0m** |
+| `blackout` | 35.2% | **0.1%** | **-35.0 pp** | 10.5m / 45.5m | **9.5m / 38.4m** |
+| `random_failure` | 32.9% | **0.1%** | **-32.8 pp** | 10.6m / 45.0m | **9.6m / 37.8m** |
+| `evacuation` | 49.3% | **4.0%** | **-45.4 pp** | 12.1m / 51.1m | **18.3m / 56.2m** |
+| `combined` | 54.7% | **21.6%** | **-33.1 pp** | 12.7m / 51.8m | **18.3m / 56.2m** |
+
+### Plain-Words Explanation
+We implemented the `bedrock` agent in `src/agents/bedrock.py` following an **observe → decide → act** architecture. Instead of letting drivers pile onto the closest charger until queues overflow, `bedrock` inspects all open working slots with wait ≤ 60 min, prioritizes low-battery drivers first (lowest % battery routed in earlier waves), and solves optimal slot matching via SciPy's `linear_sum_assignment` minimizing `travel_time + wait`. Under normal, blackout, and random-failure conditions, stranding drops from ~30–35% down to **0.1%** (only drivers whose initial battery cannot reach any working charger). Even in mass evacuation (`4,043` drivers for `3,883` slots), BEDROCK utilizes virtually 100% of remaining city slots (`4.0%` stranded vs `49.3%` baseline).
+
+### Likely Judge Questions & Answers
+- **Q: Why does `bedrock` have a slightly higher average wait in `evacuation` (18.3m vs 12.1m) even though it strands far fewer people?**
+  **A:** Because `nearest` turns away nearly half the drivers (`49.3%`), so its average wait only measures the lucky nearby cars. `bedrock` rescues an extra 45% of drivers by routing them to second- and third-tier slots with 20–50 min waits rather than stranding them.
+- **Q: How do you guarantee low-battery drivers don't get crowded out by high-battery drivers?**
+  **A:** `decide()` sorts eligible drivers by battery % ascending and runs `linear_sum_assignment` in priority waves (`PRIORITY_WAVE_SIZE = 700`), ensuring 3%–10% battery drivers claim reachable slots before high-battery drivers who have the range to drive further.
+
+---
+
+## Phase 4: ML Wait-Time Predictor (`RandomForestRegressor`)
+
+### Real Output
+Ran `python -m src.ml.wait_model` (15 cities × 5 scenarios × 3 seeds, `ARRIVAL_SHARE` random in `0.05–0.20`):
+- **Dataset split:** `48,974` training rows (12 cities) | `11,723` unseen test rows (held out: **Mumbai, Berlin, Toronto**).
+- **Test MAE (unseen cities):** **9.23 min** vs Baseline Mean-Guess MAE **15.74 min** (a 41% error reduction).
+- **Test R² (unseen cities):** **0.4927**
+- **Top feature importances:** `spots` (0.2204), `slots` (0.2127), `dist_nearest_station_km` (0.1349), `dist_centre_km` (0.1299), `city_demand` (0.1292).
+- **Saved artifacts:** `data/sim_wait_training.csv`, `artifacts/wait_rf_model.joblib`, `artifacts/wait_model_metrics.json`.
+- **Important limitation:** *It learns our SIMULATION (`nearest` routing waits), NOT real-world observed queue timestamps.*
+
+### Plain-Words Explanation
+Running the full city simulator every time a single driver asks "how long is the wait?" would be too slow. So we ran the simulator across 15 cities and 5 scenarios to generate 60,697 working-station examples, then trained a Random Forest using only features knowable **before** running a simulation (station spots/slots, kW, distance to city centre, nearest working neighbor distance, working stations/spots within 2 km, city demand, city working spots). Testing on three completely unseen cities (Mumbai, Berlin, Toronto), the model achieves **9.23 min MAE** vs **15.74 min** for guessing the average (`R² = 0.4927`).
+
+### Likely Judge Questions & Answers
+- **Q: Why hold out 3 entire cities (Mumbai, Berlin, Toronto) instead of a random row split?**
+  **A:** A random row split would leak the same city's station geometry across train and test. Holding out entire cities tests true spatial generalization to cities the model has never seen.
+- **Q: Does this predict real-world EV wait times?**
+  **A:** No—and we state that explicitly everywhere. Because the raw dataset has no timestamps, session logs, or live queues, this model learns the dynamics of our **SIMULATED** rush-hour demand and nearest-charger queuing.

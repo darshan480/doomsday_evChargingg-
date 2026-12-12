@@ -1,0 +1,36 @@
+{
+  "note": "SIMULATED: Model learns our nearest-routing simulation, NOT real-world waits.",
+  "holdout_cities": [
+    "Mumbai",
+    "Berlin",
+    "Toronto"
+  ],
+  "train_rows": 48974,
+  "test_rows": 11723,
+  "features": [
+    "spots",
+    "slots",
+    "kw",
+    "dist_centre_km",
+    "dist_nearest_station_km",
+    "stations_within_2km",
+    "spots_within_2km",
+    "city_demand",
+    "city_spots"
+  ],
+  "train_mean_wait_min": 12.731,
+  "test_mae_min": 9.231,
+  "baseline_mean_guess_mae_min": 15.744,
+  "test_r2": 0.4927,
+  "feature_importances": {
+    "spots": 0.2204,
+    "slots": 0.2127,
+    "dist_nearest_station_km": 0.1349,
+    "dist_centre_km": 0.1299,
+    "city_demand": 0.1292,
+    "spots_within_2km": 0.0613,
+    "stations_within_2km": 0.0513,
+    "city_spots": 0.0451,
+    "kw": 0.0152
+  }
+}
