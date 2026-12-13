@@ -1,0 +1,248 @@
+{
+  "source_file": "detailed_ev_charging_stations.csv",
+  "source_sha256": "0d6ac97e9b0f6e1dd17fbbfd3e9a6df63b9e10517e20883a0d1c003d17c65776",
+  "classification": "static infrastructure metadata; synthetic/demo-oriented, not verified real locations",
+  "rows": 5000,
+  "columns": 17,
+  "raw_missing_cells": 0,
+  "exact_duplicate_rows": 0,
+  "duplicate_station_ids": 0,
+  "invalid_coordinate_rows": 0,
+  "synthetic_address_pattern_rows": 500,
+  "city_label_counts_excluding_pattern": {
+    "Bangkok": 314,
+    "Beijing": 319,
+    "Berlin": 292,
+    "Cape Town": 314,
+    "Chicago": 308,
+    "Dubai": 296,
+    "Los Angeles": 286,
+    "Mexico City": 321,
+    "Moscow": 281,
+    "Mumbai": 315,
+    "San Francisco": 324,
+    "Seoul": 299,
+    "Sydney": 295,
+    "S\u00e3o Paulo": 279,
+    "Toronto": 257
+  },
+  "ac_capacity_over_22kw_rows": 2595,
+  "dc_capacity_at_or_below_22kw_rows": 398,
+  "type2_connector_label_over_43kw_rows": 1430,
+  "negative_or_missing_price_rows": 0,
+  "unrecognized_availability_rows": 0,
+  "invalid_installation_year_rows": 0,
+  "missing_connector_rows": 0,
+  "duplicate_coordinate_rows": 0,
+  "timestamp_columns": [],
+  "timestamp_coverage": null,
+  "record_policy": "All source rows retained; flags only. Plausible-looking city labels and addresses are not proof of real station identity.",
+  "fields": {
+    "Station ID": {
+      "dtype": "str",
+      "missing": 0,
+      "unique": 5000,
+      "top_values": {
+        "EVS00001": 1,
+        "EVS00002": 1,
+        "EVS00003": 1,
+        "EVS00004": 1,
+        "EVS00005": 1,
+        "EVS00006": 1,
+        "EVS00007": 1,
+        "EVS00008": 1,
+        "EVS00009": 1,
+        "EVS00010": 1,
+        "EVS00011": 1,
+        "EVS00012": 1,
+        "EVS00013": 1,
+        "EVS00014": 1,
+        "EVS00015": 1,
+        "EVS00016": 1,
+        "EVS00017": 1,
+        "EVS00018": 1,
+        "EVS00019": 1,
+        "EVS00020": 1
+      }
+    },
+    "Latitude": {
+      "dtype": "float64",
+      "missing": 0,
+      "unique": 4993,
+      "min": -89.68085,
+      "max": 89.464534
+    },
+    "Longitude": {
+      "dtype": "float64",
+      "missing": 0,
+      "unique": 4995,
+      "min": -178.870028,
+      "max": 179.664661
+    },
+    "Address": {
+      "dtype": "str",
+      "missing": 0,
+      "unique": 4933,
+      "top_values": {
+        "7694 Berlin Ave, Berlin": 3,
+        "1979 Dubai Ave, Dubai": 2,
+        "2317 Mexico City Ave, Mexico City": 2,
+        "8440 Dubai Ave, Dubai": 2,
+        "273 San Francisco Ave, San Francisco": 2,
+        "9728 Beijing Ave, Beijing": 2,
+        "6363 Sydney Ave, Sydney": 2,
+        "5133 Los Angeles Ave, Los Angeles": 2,
+        "1744 Toronto Ave, Toronto": 2,
+        "4042 Chicago Ave, Chicago": 2,
+        "8954 Bangkok Ave, Bangkok": 2,
+        "297 Chicago Ave, Chicago": 2,
+        "4521 Berlin Ave, Berlin": 2,
+        "5749 Cape Town Ave, Cape Town": 2,
+        "6177 Mexico City Ave, Mexico City": 2,
+        "5738 Toronto Ave, Toronto": 2,
+        "8882 Seoul Ave, Seoul": 2,
+        "2931 Bangkok Ave, Bangkok": 2,
+        "4608 Bangkok Ave, Bangkok": 2,
+        "2958 Mumbai Ave, Mumbai": 2
+      }
+    },
+    "Charger Type": {
+      "dtype": "str",
+      "missing": 0,
+      "unique": 3,
+      "top_values": {
+        "AC Level 2": 1764,
+        "AC Level 1": 1638,
+        "DC Fast Charger": 1598
+      }
+    },
+    "Cost (USD/kWh)": {
+      "dtype": "float64",
+      "missing": 0,
+      "unique": 41,
+      "min": 0.1,
+      "max": 0.5
+    },
+    "Availability": {
+      "dtype": "str",
+      "missing": 0,
+      "unique": 3,
+      "top_values": {
+        "24/7": 1681,
+        "6:00-22:00": 1673,
+        "9:00-18:00": 1646
+      }
+    },
+    "Distance to City (km)": {
+      "dtype": "float64",
+      "missing": 0,
+      "unique": 1808,
+      "min": 0.5,
+      "max": 20.0
+    },
+    "Usage Stats (avg users/day)": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 91,
+      "min": 10.0,
+      "max": 100.0
+    },
+    "Station Operator": {
+      "dtype": "str",
+      "missing": 0,
+      "unique": 5,
+      "top_values": {
+        "Tesla": 1029,
+        "ChargePoint": 1004,
+        "EVgo": 1002,
+        "Greenlots": 987,
+        "Ionity": 978
+      }
+    },
+    "Charging Capacity (kW)": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 4,
+      "min": 22.0,
+      "max": 350.0
+    },
+    "Connector Types": {
+      "dtype": "str",
+      "missing": 0,
+      "unique": 16,
+      "top_values": {
+        "CCS": 680,
+        "Type 2": 639,
+        "CHAdeMO": 624,
+        "Tesla": 610,
+        "Type 2, Tesla": 227,
+        "Type 2, CCS": 223,
+        "Type 2, CHAdeMO": 222,
+        "Tesla, CCS": 218,
+        "CCS, Tesla": 204,
+        "CCS, Type 2": 202,
+        "CHAdeMO, Type 2": 201,
+        "CHAdeMO, CCS": 198,
+        "CHAdeMO, Tesla": 195,
+        "Tesla, Type 2": 189,
+        "Tesla, CHAdeMO": 185,
+        "CCS, CHAdeMO": 183
+      }
+    },
+    "Installation Year": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 14,
+      "min": 2010.0,
+      "max": 2023.0
+    },
+    "Renewable Energy Source": {
+      "dtype": "str",
+      "missing": 0,
+      "unique": 2,
+      "top_values": {
+        "Yes": 2566,
+        "No": 2434
+      }
+    },
+    "Reviews (Rating)": {
+      "dtype": "float64",
+      "missing": 0,
+      "unique": 21,
+      "min": 3.0,
+      "max": 5.0
+    },
+    "Parking Spots": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 10,
+      "min": 1.0,
+      "max": 10.0
+    },
+    "Maintenance Frequency": {
+      "dtype": "str",
+      "missing": 0,
+      "unique": 3,
+      "top_values": {
+        "Quarterly": 1679,
+        "Monthly": 1678,
+        "Annually": 1643
+      }
+    }
+  },
+  "validated_file": "data/phase2/stations_phase2_validated.csv",
+  "validated_file_rows": 5000,
+  "validated_file_sha256": "8cdb5c19c8c9a5c7bc413a9a273d40849f9bc198635ab36eb7cc437214321bee",
+  "rows_removed": 0,
+  "charts": [
+    "artifacts/phase2_eda/01_rows_by_city_label.png",
+    "artifacts/phase2_eda/02_charger_type.png",
+    "artifacts/phase2_eda/03_capacity_kw.png",
+    "artifacts/phase2_eda/04_price_usd_kwh.png",
+    "artifacts/phase2_eda/05_usage_stats.png",
+    "artifacts/phase2_eda/06_availability_labels.png",
+    "artifacts/phase2_eda/07_connector_labels.png",
+    "artifacts/phase2_eda/08_coordinate_coverage.png",
+    "artifacts/phase2_eda/09_quality_flags.png"
+  ]
+}
