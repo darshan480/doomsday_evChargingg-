@@ -1,0 +1,356 @@
+"""Unified FastAPI backend serving the BEDROCK / EVORA Cinematic Command Web App."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+import config
+from src.agents.emergency_agent import run_emergency_comparison
+from src.agents.orchestrator import orchestrate_query
+from src.agents.route_agent import VALID_MODES, recommend_top_stations
+from src.doom_dashboard.metrics import (
+    ALL_CONNECTORS,
+    PERIMETER_BANDS,
+    StationFilterParams,
+    apply_station_filters,
+    compute_kpis,
+    load_and_enrich_stations,
+)
+from src.sim.simulator import VALID_SCENARIOS, get_city_stations
+
+WEB_DIR = Path(__file__).resolve().parent / "web"
+
+app = FastAPI(title="BEDROCK // EVORA Doomsday EV Command API", version="2.0.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+if WEB_DIR.exists():
+    app.mount("/static", StaticFiles(directory=str(WEB_DIR)), name="static")
+
+_ENRICHED_CACHE: pd.DataFrame | None = None
+
+
+def _get_enriched_stations(evacuation_mode: bool = False) -> pd.DataFrame:
+    global _ENRICHED_CACHE
+    if not evacuation_mode and _ENRICHED_CACHE is not None:
+        return _ENRICHED_CACHE
+    df = load_and_enrich_stations(evacuation_mode=evacuation_mode)
+    if not evacuation_mode:
+        _ENRICHED_CACHE = df
+    return df
+
+
+def _to_json_safe(obj: Any) -> Any:
+    """Recursively convert numpy/pandas values into native JSON-serializable Python types."""
+    if isinstance(obj, dict):
+        return {str(k): _to_json_safe(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple, set)):
+        return [_to_json_safe(v) for v in obj]
+    if isinstance(obj, pd.DataFrame):
+        return [_to_json_safe(rec) for rec in obj.to_dict(orient="records")]
+    if isinstance(obj, (np.integer,)):
+        return int(obj)
+    if isinstance(obj, (np.floating, float)):
+        val = float(obj)
+        return None if (np.isnan(val) or np.isinf(val)) else round(val, 4)
+    if isinstance(obj, (np.bool_,)):
+        return bool(obj)
+    if pd.isna(obj) if not isinstance(obj, (str, bytes, dict, list)) else False:
+        return None
+    return obj
+
+
+def _strip_for_speech(text: str) -> str:
+    """Clean markdown formatting so browser SpeechSynthesis sounds natural like Alexa."""
+    cleaned = re.sub(r"[*_`#>]+", " ", text)
+    cleaned = re.sub(r"\n+", ". ", cleaned)
+    cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
+    return cleaned
+
+
+class RouteRequest(BaseModel):
+    city: str = "Mumbai"
+    battery_pct: float = Field(default=18.0, ge=3.0, le=100.0)
+    connector: str = "Any"
+    mode: str = "Fastest"
+    hour: int = Field(default=17, ge=0, le=23)
+    scenario: str = "normal"
+    top_k: int = Field(default=5, ge=1, le=10)
+    user_lat: float | None = None
+    user_lon: float | None = None
+
+
+class EmergencyRequest(BaseModel):
+    city: str = "Mumbai"
+    scenario: str = "blackout"
+    seed: int = 0
+
+
+class ChatRequest(BaseModel):
+    query: str
+    language: str = "English"
+    default_city: str = "Mumbai"
+
+
+class TelemetryRequest(BaseModel):
+    evacuation_mode: bool = False
+    cities: list[str] = Field(default_factory=list)
+    operators: list[str] = Field(default_factory=list)
+    charger_types: list[str] = Field(default_factory=list)
+    connectors: list[str] = Field(default_factory=list)
+    availabilities: list[str] = Field(default_factory=list)
+    renewable_only: str = "All"
+    perimeter_band: str = "All"
+    distance_min: float = 0.0
+    distance_max: float = 25.0
+    max_cost_usd: float = 1.0
+    exclude_anomalies: bool = False
+    fragile_only: bool = False
+    limit: int = Field(default=200, ge=10, le=5000)
+
+
+@app.get("/")
+def serve_home() -> FileResponse:
+    index_path = WEB_DIR / "index.html"
+    if not index_path.exists():
+        raise HTTPException(status_code=404, detail="Frontend index.html not found.")
+    return FileResponse(str(index_path))
+
+
+@app.get("/api/health")
+def health() -> dict[str, str]:
+    return {"status": "ok", "service": "BEDROCK_EVORA_COMMAND"}
+
+
+@app.get("/api/bootstrap")
+def bootstrap() -> dict[str, Any]:
+    df = _get_enriched_stations(evacuation_mode=False)
+    real_cities = sorted([c for c in df["City"].unique().tolist() if c != "Anomaly / Random Grid"])
+    all_cities = sorted(df["City"].unique().tolist())
+    return {
+        "total_stations": int(len(df)),
+        "real_cities": real_cities,
+        "all_cities": all_cities,
+        "operators": sorted(df["Station Operator"].unique().tolist()),
+        "charger_types": sorted(df["Charger Type"].unique().tolist()),
+        "connectors": list(ALL_CONNECTORS),
+        "availabilities": ["24/7", "6:00-22:00", "9:00-18:00"],
+        "perimeter_bands": list(PERIMETER_BANDS),
+        "routing_modes": list(VALID_MODES),
+        "scenarios": list(VALID_SCENARIOS),
+        "km_per_battery_pct": config.KM_PER_BATTERY_PCT,
+    }
+
+
+@app.post("/api/route")
+def route_stations(req: RouteRequest) -> dict[str, Any]:
+    try:
+        city_df = get_city_stations(req.city)
+        failed_ids: set[str] = set()
+        if req.scenario != "normal" and req.scenario in VALID_SCENARIOS:
+            sim_snap = run_emergency_comparison(
+                city=req.city, scenario=req.scenario, seed=0, return_details=True
+            )
+            st_df = sim_snap["bedrock"].get("stations_df")
+            if st_df is not None and not st_df.empty:
+                failed_ids = set(st_df.loc[st_df["failed"], "station_id"].astype(str).tolist())
+
+        rec = recommend_top_stations(
+            city=req.city,
+            user_lat=req.user_lat,
+            user_lon=req.user_lon,
+            battery_pct=req.battery_pct,
+            connector=req.connector,
+            mode=req.mode if req.mode in VALID_MODES else "Fastest",
+            hour=req.hour,
+            failed_ids=failed_ids,
+            scenario=req.scenario if req.scenario in VALID_SCENARIOS else "normal",
+            top_k=req.top_k,
+        )
+
+        # Include full city station overlay so map displays working vs failed infrastructure
+        enriched = _get_enriched_stations(evacuation_mode=(req.scenario in ("evacuation", "combined")))
+        city_enriched = enriched[enriched["City"] == req.city].copy()
+        city_enriched["failed"] = city_enriched["Station ID"].isin(failed_ids)
+
+        station_points = [
+            {
+                "station_id": str(row["Station ID"]),
+                "lat": float(row["Latitude"]),
+                "lon": float(row["Longitude"]),
+                "operator": str(row["Station Operator"]),
+                "charger_type": str(row["Charger Type"]),
+                "kw": int(row["Charging Capacity (kW)"]),
+                "connectors": str(row["Connector Types"]),
+                "cost_usd": float(row["Cost (USD/kWh)"]),
+                "availability": str(row["Availability"]),
+                "spots": int(row["Parking Spots"]),
+                "users_per_spot": float(row["Users Per Spot"]),
+                "routing_score": float(row["Smart Routing Score"]),
+                "collapse_risk": float(row["Collapse Risk Score"]),
+                "fragile": bool(row["Fragile Node"]),
+                "renewable": str(row["Renewable Energy Source"]),
+                "failed": bool(row["failed"]),
+            }
+            for _, row in city_enriched.iterrows()
+        ]
+
+        # Ensure user coordinates exist on response
+        if "user_lat" not in rec or rec["user_lat"] is None:
+            rec["user_lat"] = float(city_df["Latitude"].mean())
+            rec["user_lon"] = float(city_df["Longitude"].mean())
+
+        return _to_json_safe(
+            {
+                "routing": rec,
+                "city_stations": station_points,
+                "failed_count": len(failed_ids),
+                "total_city_stations": len(city_enriched),
+            }
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/emergency")
+def emergency_simulation(req: EmergencyRequest) -> dict[str, Any]:
+    try:
+        res = run_emergency_comparison(
+            city=req.city,
+            scenario=req.scenario,
+            seed=req.seed,
+            return_details=True,
+        )
+        # Keep payload concise and fast for UI rendering
+        for policy_key in ("nearest", "bedrock"):
+            policy_res = res[policy_key]
+            if "drivers_df" in policy_res and isinstance(policy_res["drivers_df"], pd.DataFrame):
+                ddf = policy_res["drivers_df"]
+                policy_res["status_counts"] = {
+                    "served": int((ddf["status"] == "served").sum()),
+                    "stranded": int((ddf["status"] == "stranded").sum()),
+                }
+                del policy_res["drivers_df"]
+        return _to_json_safe(res)
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/chat")
+def voice_or_text_chat(req: ChatRequest) -> dict[str, Any]:
+    q = (req.query or "").strip()
+    if not q:
+        raise HTTPException(status_code=400, detail="Query cannot be empty.")
+    out = orchestrate_query(query=q, language=req.language, default_city=req.default_city)
+    out["speech_text"] = _strip_for_speech(out.get("reply", ""))
+    return _to_json_safe(out)
+
+
+@app.post("/api/telemetry")
+def telemetry_dashboard(req: TelemetryRequest) -> dict[str, Any]:
+    df = _get_enriched_stations(evacuation_mode=req.evacuation_mode)
+    filters = StationFilterParams(
+        operators=req.operators,
+        charger_types=req.charger_types,
+        connectors=req.connectors,
+        availabilities=req.availabilities,
+        renewable_only=req.renewable_only,
+        cities=req.cities,
+        perimeter_band=req.perimeter_band,
+        distance_range_km=(req.distance_min, req.distance_max),
+        max_cost_usd=req.max_cost_usd,
+        exclude_anomalies=req.exclude_anomalies,
+        fragile_only=req.fragile_only,
+    )
+    filtered = apply_station_filters(df, filters)
+    kpis = compute_kpis(filtered)
+
+    if filtered.empty:
+        return _to_json_safe(
+            {
+                "kpis": kpis,
+                "operator_chart": [],
+                "capacity_cost_chart": [],
+                "maintenance_chart": [],
+                "top_stations": [],
+            }
+        )
+
+    op_agg = (
+        filtered.groupby("Station Operator", as_index=False)
+        .agg(
+            avg_users_per_spot=("Users Per Spot", "mean"),
+            station_count=("Station ID", "count"),
+            avg_kw=("Charging Capacity (kW)", "mean"),
+            fragile_nodes=("Fragile Node", "sum"),
+        )
+        .sort_values("avg_users_per_spot", ascending=False)
+    )
+
+    cap_work = filtered.copy()
+    cap_work["Cost Tier"] = pd.cut(
+        cap_work["Cost (USD/kWh)"],
+        bins=[0.0, 0.23, 0.36, 10.0],
+        labels=["Low (<=$0.23)", "Mid ($0.24-$0.36)", "High (>$0.36)"],
+    ).astype(str)
+    cap_agg = (
+        cap_work.groupby(["Charging Capacity (kW)", "Cost Tier"], as_index=False)
+        .agg(
+            avg_usage=("Usage Stats (avg users/day)", "mean"),
+            avg_routing=("Smart Routing Score", "mean"),
+            stations=("Station ID", "count"),
+        )
+        .sort_values(["Charging Capacity (kW)", "Cost Tier"])
+    )
+
+    maint_order = {"Monthly": 0, "Quarterly": 1, "Annually": 2}
+    maint_agg = filtered.groupby("Maintenance Frequency", as_index=False).agg(
+        avg_rating=("Reviews (Rating)", "mean"),
+        avg_collapse_risk=("Collapse Risk Score", "mean"),
+        fragile_pct=("Fragile Node", lambda s: float(s.mean() * 100.0)),
+        stations=("Station ID", "count"),
+    )
+    maint_agg["sort_ord"] = maint_agg["Maintenance Frequency"].map(maint_order).fillna(9)
+    maint_agg = maint_agg.sort_values("sort_ord")
+
+    ranked = filtered.sort_values("Smart Routing Score", ascending=False).head(req.limit)
+    cols = [
+        "Station ID",
+        "City",
+        "Station Operator",
+        "Charger Type",
+        "Charging Capacity (kW)",
+        "Connector Types",
+        "Cost (USD/kWh)",
+        "Availability",
+        "Parking Spots",
+        "Users Per Spot",
+        "Smart Routing Score",
+        "Collapse Risk Score",
+        "Fragile Node",
+        "Latitude",
+        "Longitude",
+    ]
+    return _to_json_safe(
+        {
+            "kpis": kpis,
+            "operator_chart": op_agg,
+            "capacity_cost_chart": cap_agg,
+            "maintenance_chart": maint_agg,
+            "top_stations": ranked[cols],
+        }
+    )
