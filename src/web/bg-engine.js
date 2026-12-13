@@ -1,112 +1,65 @@
 /**
- * Cinematic GTA-5 / Techfest Cyber-Doom EV City Canvas Engine
- * Renders a 60fps perspective expressway grid, EV vehicle light trails, skyline silhouettes,
- * reactor energy pulses, and smooth mouse parallax.
+ * EV PULSE ambient network field.
+ * A restrained, low-motion backdrop that preserves the existing setMode/setEnabled API.
  */
 (function (global) {
-  const MODE_COLORS = {
-    normal: {
-      primary: "#10B981",
-      secondary: "#22D3EE",
-      warning: "#F59E0B",
-      danger: "#EF4444",
-      skyTop: "#03070D",
-      skyMid: "#07151D",
-      horizon: "rgba(16, 185, 129, 0.30)",
-    },
-    blackout: {
-      primary: "#F59E0B",
-      secondary: "#10B981",
-      warning: "#FBBF24",
-      danger: "#EF4444",
-      skyTop: "#060409",
-      skyMid: "#1B1208",
-      horizon: "rgba(245, 158, 11, 0.34)",
-    },
-    evacuation: {
-      primary: "#EF4444",
-      secondary: "#F59E0B",
-      warning: "#F87171",
-      danger: "#10B981",
-      skyTop: "#080306",
-      skyMid: "#1F090E",
-      horizon: "rgba(239, 68, 68, 0.36)",
-    },
+  const PALETTES = {
+    normal: { line: "120, 214, 226", glow: "112, 218, 231", alert: "180, 213, 218" },
+    blackout: { line: "212, 167, 91", glow: "225, 176, 87", alert: "236, 190, 106" },
+    evacuation: { line: "215, 115, 111", glow: "221, 112, 108", alert: "243, 150, 141" },
   };
 
   class CyberEvBackground {
     constructor(canvasId) {
       this.canvas = document.getElementById(canvasId);
       if (!this.canvas) return;
-      this.ctx = this.canvas.getContext("2d");
+      this.ctx = this.canvas.getContext("2d", { alpha: true });
       this.enabled = true;
       this.mode = "normal";
-      this.mouseX = 0.5;
-      this.mouseY = 0.45;
-      this.targetMouseX = 0.5;
-      this.targetMouseY = 0.45;
+      this.w = 0;
+      this.h = 0;
+      this.dpr = 1;
       this.time = 0;
+      this.lastFrame = 0;
+      this.pointer = { x: 0.58, y: 0.42, tx: 0.58, ty: 0.42 };
+      this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      this.buildings = [];
-      this.vehicles = [];
-      this.sparks = [];
-      this._initScene();
-      this._bindEvents();
+      // Stable, intentionally sparse nodes; this is ambient artwork, not network telemetry.
+      this.nodes = Array.from({ length: 19 }, (_, i) => ({
+        x: 0.08 + ((i * 0.61803398875) % 0.84),
+        y: 0.10 + ((i * 0.38196601125) % 0.78),
+        phase: i * 1.71,
+      }));
+      this.edges = this.nodes.map((node, i) => [node, this.nodes[(i * 7 + 5) % this.nodes.length]]);
+      this._onResize = () => this.resize();
+      this._onPointer = (event) => {
+        this.pointer.tx = event.clientX / Math.max(1, window.innerWidth);
+        this.pointer.ty = event.clientY / Math.max(1, window.innerHeight);
+      };
+      window.addEventListener("resize", this._onResize, { passive: true });
+      window.addEventListener("pointermove", this._onPointer, { passive: true });
       this.resize();
-      this._loop();
-    }
-
-    _initScene() {
-      this.buildings = Array.from({ length: 42 }, (_, i) => ({
-        xNorm: i / 41,
-        wNorm: 0.016 + ((i * 17) % 19) * 0.0014,
-        hNorm: 0.06 + ((i * 29) % 23) * 0.009,
-        litSeed: (i * 13) % 7,
-      }));
-
-      this.vehicles = Array.from({ length: 34 }, (_, i) => ({
-        lane: (i % 10) - 4.5,
-        z: Math.random(),
-        speed: 0.0035 + Math.random() * 0.0065,
-        dir: i % 2 === 0 ? 1 : -1,
-        kind: i % 5 === 0 ? "emergency" : i % 3 === 0 ? "ev_fast" : "ev_cruise",
-      }));
-
-      this.sparks = Array.from({ length: 45 }, () => ({
-        x: Math.random(),
-        y: Math.random() * 0.72,
-        vx: (Math.random() - 0.5) * 0.0005,
-        vy: -0.0003 - Math.random() * 0.0007,
-        size: 1 + Math.random() * 2.2,
-        alpha: 0.2 + Math.random() * 0.65,
-      }));
-    }
-
-    _bindEvents() {
-      window.addEventListener("resize", () => this.resize());
-      window.addEventListener("mousemove", (e) => {
-        this.targetMouseX = e.clientX / Math.max(1, window.innerWidth);
-        this.targetMouseY = e.clientY / Math.max(1, window.innerHeight);
-      });
+      this.canvas.style.opacity = "0.42";
+      this._draw(0);
+      if (!this.reducedMotion) requestAnimationFrame((time) => this._loop(time));
     }
 
     resize() {
       if (!this.canvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       this.w = window.innerWidth;
       this.h = window.innerHeight;
-      this.canvas.width = Math.floor(this.w * dpr);
-      this.canvas.height = Math.floor(this.h * dpr);
-      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this.canvas.width = Math.floor(this.w * this.dpr);
+      this.canvas.height = Math.floor(this.h * this.dpr);
+      this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      this._draw(this.lastFrame);
     }
 
     setMode(mode) {
-      if (mode === "blackout" || mode === "random_failure") {
+      if (["blackout", "random_failure", "station_failure", "Grid Alert"].includes(mode)) {
         this.mode = "blackout";
-      } else if (mode === "evacuation" || mode === "combined" || mode === "Doomsday Evacuation") {
+      } else if (["evacuation", "combined", "Doomsday Evacuation"].includes(mode)) {
         this.mode = "evacuation";
-      } else if (mode === "Grid Alert") {
-        this.mode = "blackout";
       } else {
         this.mode = "normal";
       }
@@ -114,175 +67,91 @@
 
     setEnabled(flag) {
       this.enabled = Boolean(flag);
-      if (this.canvas) {
-        this.canvas.style.opacity = this.enabled ? "1" : "0.14";
-      }
+      if (this.canvas) this.canvas.style.opacity = this.enabled ? "0.42" : "0.08";
     }
 
-    _loop() {
-      this.time += 0.016;
-      this.mouseX += (this.targetMouseX - this.mouseX) * 0.05;
-      this.mouseY += (this.targetMouseY - this.mouseY) * 0.05;
-      if (this.enabled) {
-        this._draw();
-      } else {
-        this.ctx.fillStyle = "#04070C";
-        this.ctx.fillRect(0, 0, this.w, this.h);
+    _loop(timestamp) {
+      if (!this.canvas) return;
+      if (timestamp - this.lastFrame >= 32) {
+        this.lastFrame = timestamp;
+        this.time = timestamp / 1000;
+        this.pointer.x += (this.pointer.tx - this.pointer.x) * 0.035;
+        this.pointer.y += (this.pointer.ty - this.pointer.y) * 0.035;
+        if (this.enabled) this._draw(timestamp);
       }
-      requestAnimationFrame(() => this._loop());
+      requestAnimationFrame((time) => this._loop(time));
     }
 
     _draw() {
       const ctx = this.ctx;
       const w = this.w;
       const h = this.h;
-      const pal = MODE_COLORS[this.mode] || MODE_COLORS.normal;
+      const palette = PALETTES[this.mode] || PALETTES.normal;
+      ctx.clearRect(0, 0, w, h);
 
-      // Smooth GTA-style camera vanishing point parallax
-      const vx = w * (0.5 + (this.mouseX - 0.5) * 0.08);
-      const vy = h * (0.44 + (this.mouseY - 0.5) * 0.05);
-
-      // 1. Night Sky Gradient
-      const sky = ctx.createLinearGradient(0, 0, 0, h);
-      sky.addColorStop(0, pal.skyTop);
-      sky.addColorStop(0.45, pal.skyMid);
-      sky.addColorStop(1, "#020408");
-      ctx.fillStyle = sky;
+      // Slow, soft light pools give the graphite surface depth without a HUD/grid look.
+      const focusX = w * (0.64 + (this.pointer.x - 0.5) * 0.045);
+      const focusY = h * (0.34 + (this.pointer.y - 0.5) * 0.04);
+      const glow = ctx.createRadialGradient(focusX, focusY, 0, focusX, focusY, Math.max(w, h) * 0.62);
+      glow.addColorStop(0, `rgba(${palette.glow}, 0.075)`);
+      glow.addColorStop(0.48, `rgba(${palette.glow}, 0.025)`);
+      glow.addColorStop(1, "rgba(4, 9, 12, 0)");
+      ctx.fillStyle = glow;
       ctx.fillRect(0, 0, w, h);
 
-      // 2. Pulsing Reactor Core Aura on the Horizon
-      const pulse = 0.85 + Math.sin(this.time * 1.9) * 0.15;
-      const aura = ctx.createRadialGradient(vx, vy, 12, vx, vy, w * 0.48 * pulse);
-      aura.addColorStop(0, pal.horizon);
-      aura.addColorStop(0.45, "rgba(16, 185, 129, 0.06)");
-      aura.addColorStop(1, "rgba(2, 4, 8, 0)");
-      ctx.fillStyle = aura;
-      ctx.fillRect(0, 0, w, h);
-
-      // 3. Distant EV Metro Skyline Silhouette + Lit Windows
+      // Faint architectural guide lines, kept behind all application content.
       ctx.save();
-      for (const b of this.buildings) {
-        const bx = b.xNorm * w - (this.mouseX - 0.5) * 28;
-        const bw = b.wNorm * w;
-        const bh = b.hNorm * h;
-        const by = vy - bh + 4;
-        ctx.fillStyle = "rgba(6, 11, 18, 0.92)";
-        ctx.fillRect(bx, by, bw + 2, bh);
+      ctx.strokeStyle = "rgba(172, 204, 210, 0.022)";
+      ctx.lineWidth = 1;
+      const offsetX = (this.pointer.x - 0.5) * 10;
+      const offsetY = (this.pointer.y - 0.5) * 8;
+      for (let i = 0; i < 9; i++) {
+        const x = (w / 8) * i + offsetX;
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let i = 0; i < 6; i++) {
+        const y = (h / 5) * i + offsetY;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+      ctx.restore();
 
-        ctx.strokeStyle = pal.primary;
-        ctx.globalAlpha = 0.16;
+      // Thin, long network links with one slow traveling pulse per link.
+      const motion = this.enabled && !this.reducedMotion;
+      for (let i = 0; i < this.edges.length; i++) {
+        const [a, b] = this.edges[i];
+        const ax = a.x * w + offsetX;
+        const ay = a.y * h + offsetY;
+        const bx = b.x * w + offsetX;
+        const by = b.y * h + offsetY;
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.quadraticCurveTo((ax + bx) / 2 + (i % 2 ? 18 : -18), (ay + by) / 2, bx, by);
+        ctx.strokeStyle = `rgba(${palette.line}, 0.055)`;
         ctx.lineWidth = 1;
-        ctx.strokeRect(bx, by, bw, bh);
+        ctx.stroke();
 
-        if (b.litSeed >= 2) {
-          ctx.fillStyle = b.litSeed % 2 === 0 ? pal.primary : pal.secondary;
-          ctx.globalAlpha = 0.25 + 0.12 * Math.sin(this.time * 2 + b.litSeed);
-          for (let wy = by + 8; wy < vy - 8; wy += 12) {
-            ctx.fillRect(bx + 4, wy, Math.max(2, bw - 8), 2);
-          }
+        if (motion && i % 2 === 0) {
+          const progress = (this.time * 0.035 + i * 0.137) % 1;
+          const inv = 1 - progress;
+          const px = inv * inv * ax + 2 * inv * progress * ((ax + bx) / 2 + (i % 2 ? 18 : -18)) + progress * progress * bx;
+          const py = inv * inv * ay + 2 * inv * progress * ((ay + by) / 2) + progress * progress * by;
+          ctx.beginPath();
+          ctx.arc(px, py, 1.35, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${palette.glow}, 0.36)`;
+          ctx.fill();
         }
-        ctx.globalAlpha = 1;
-      }
-      ctx.restore();
-
-      // 4. Perspective 3D EV Supergrid Floor & Highway Lanes
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, vy, w, h - vy);
-      ctx.clip();
-
-      const floorGrad = ctx.createLinearGradient(0, vy, 0, h);
-      floorGrad.addColorStop(0, "rgba(7, 14, 22, 0.92)");
-      floorGrad.addColorStop(1, "#020408");
-      ctx.fillStyle = floorGrad;
-      ctx.fillRect(0, vy, w, h - vy);
-
-      // Radial grid lines converging at vanishing point
-      const numRays = 20;
-      for (let i = -numRays; i <= numRays; i++) {
-        const bottomX = vx + i * (w * 0.12);
-        ctx.beginPath();
-        ctx.moveTo(vx, vy);
-        ctx.lineTo(bottomX, h);
-        ctx.strokeStyle = i === 0 || Math.abs(i) === 4 ? pal.secondary : pal.primary;
-        ctx.globalAlpha = i === 0 || Math.abs(i) === 4 ? 0.34 : 0.13;
-        ctx.lineWidth = i === 0 ? 2 : 1;
-        ctx.stroke();
       }
 
-      // Scrolling horizontal power pulses along depth Z
-      const scroll = (this.time * 0.55) % 1;
-      for (let j = 0; j < 18; j++) {
-        const rawT = (j / 18 + scroll * (1 / 18));
-        const depth = Math.pow(rawT, 2.3);
-        const y = vy + depth * (h - vy);
+      for (let i = 0; i < this.nodes.length; i++) {
+        const node = this.nodes[i];
+        const x = node.x * w + offsetX;
+        const y = node.y * h + offsetY;
+        const breathe = motion ? 0.82 + Math.sin(this.time * 0.55 + node.phase) * 0.12 : 0.82;
         ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(w, y);
-        ctx.strokeStyle = pal.primary;
-        ctx.globalAlpha = 0.06 + depth * 0.24;
-        ctx.lineWidth = 1 + depth * 1.2;
-        ctx.stroke();
-      }
-
-      // 5. High-Speed GTA-style EV Traffic Headlight & Tail-light Trails
-      for (const v of this.vehicles) {
-        v.z += v.speed * (this.mode === "evacuation" ? 1.45 : 1.0);
-        if (v.z > 1.08) v.z = 0.03;
-
-        const z0 = Math.max(0.01, v.z - 0.07);
-        const z1 = v.z;
-        const p0 = Math.pow(z0, 2.2);
-        const p1 = Math.pow(z1, 2.2);
-
-        const y0 = vy + p0 * (h - vy);
-        const y1 = vy + p1 * (h - vy);
-        const x0 = vx + v.lane * w * 0.08 * p0;
-        const x1 = vx + v.lane * w * 0.08 * p1;
-
-        const trailColor =
-          v.kind === "emergency"
-            ? pal.danger
-            : v.kind === "ev_fast"
-            ? pal.secondary
-            : v.dir > 0
-            ? pal.primary
-            : pal.warning;
-
-        ctx.beginPath();
-        ctx.moveTo(x0, y0);
-        ctx.lineTo(x1, y1);
-        ctx.strokeStyle = trailColor;
-        ctx.globalAlpha = Math.min(0.95, 0.25 + p1 * 0.75);
-        ctx.lineWidth = 1.5 + p1 * 4.2;
-        ctx.lineCap = "round";
-        ctx.stroke();
-
-        // Bright vehicle core dot
-        ctx.beginPath();
-        ctx.arc(x1, y1, 1.4 + p1 * 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = "#F8FAFC";
-        ctx.globalAlpha = Math.min(0.95, 0.35 + p1 * 0.65);
+        ctx.arc(x, y, i % 5 === 0 ? 2.1 : 1.25, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${palette.line}, ${0.15 * breathe})`;
         ctx.fill();
       }
-      ctx.restore();
-
-      // 6. Floating Ambient Energy Sparks
-      ctx.save();
-      for (const s of this.sparks) {
-        s.x += s.vx;
-        s.y += s.vy;
-        if (s.y < 0) {
-          s.y = 0.72;
-          s.x = Math.random();
-        }
-        ctx.beginPath();
-        ctx.arc(s.x * w, s.y * h, s.size, 0, Math.PI * 2);
-        ctx.fillStyle = pal.primary;
-        ctx.globalAlpha = s.alpha * (0.65 + 0.35 * Math.sin(this.time * 3 + s.x * 20));
-        ctx.fill();
-      }
-      ctx.restore();
     }
   }
 
