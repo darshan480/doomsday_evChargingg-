@@ -1054,14 +1054,15 @@
       runRoutingAgent();
     });
 
-    function initMap() {
+    function initMap(cartoApiKey = "") {
       if (typeof L === "undefined") {
         document.getElementById("rescue-map").innerHTML =
           '<div style="padding:28px;color:#94A3B8;">Map tiles unavailable offline — routing telemetry cards below remain live.</div>';
         return;
       }
       map = L.map("rescue-map", { zoomControl: true }).setView([19.076, 72.877], 11);
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+      const tileUrl = `https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png${cartoApiKey ? `?key=${encodeURIComponent(cartoApiKey)}` : ""}`;
+      L.tileLayer(tileUrl, {
         attribution: "&copy; OpenStreetMap &copy; CARTO",
         maxZoom: 19,
       }).addTo(map);
@@ -1502,10 +1503,10 @@
     });
 
     async function boot() {
-      initMap();
       const resp = await fetch("/api/bootstrap");
       if (!resp.ok) throw new Error(`API bootstrap failed: HTTP ${resp.status}`);
       bootstrapData = await resp.json();
+      initMap(bootstrapData.carto_api_key || "");
 
       const cityOpts = bootstrapData.real_cities.map((c) => `<option value="${c}">${c}</option>`).join("");
       document.getElementById("route-city").innerHTML = cityOpts;

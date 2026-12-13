@@ -162,6 +162,8 @@ def bootstrap() -> dict[str, Any]:
         "routing_modes": list(VALID_MODES),
         "scenarios": list(VALID_SCENARIOS),
         "km_per_battery_pct": config.KM_PER_BATTERY_PCT,
+        # A browser tile request needs the CARTO key; restrict it to approved origins in CARTO.
+        "carto_api_key": config.CARTO_API_KEY,
     }
 
 

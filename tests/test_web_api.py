@@ -18,6 +18,7 @@ from src.web_api import (
     telemetry_dashboard,
     voice_or_text_chat,
 )
+import config
 
 
 def test_app_routes_and_html_shell() -> None:
@@ -34,6 +35,7 @@ def test_bootstrap_route_emergency_chat_and_telemetry() -> None:
     boot = bootstrap()
     assert boot["total_stations"] == 5000
     assert "Mumbai" in boot["real_cities"]
+    assert boot["carto_api_key"] == config.CARTO_API_KEY
 
     route_out = route_stations(
         RouteRequest(

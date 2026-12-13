@@ -10,6 +10,7 @@ from dotenv import load_dotenv
 
 # --- paths ---
 BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / ".env.local")
 load_dotenv(BASE_DIR / ".env")
 
 # Locate raw CSV without ever editing the original file
@@ -80,3 +81,4 @@ ML_RANDOM_STATE = 42
 # --- Gemini chatbot (loaded from .env; never print keys) ---
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+CARTO_API_KEY = os.getenv("VITE_CARTO_API_KEY", "").strip()
