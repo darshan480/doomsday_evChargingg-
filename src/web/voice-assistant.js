@@ -9,6 +9,7 @@
       this.onMessage = options.onMessage || function () {};
       this.onToolResult = options.onToolResult || function () {};
       this.getDefaultCity = options.getDefaultCity || function () { return "Mumbai"; };
+      this.getMode = options.getMode || function () { return "driver"; };
       this.speakEnabled = true;
       this.listening = false;
       this.recognition = null;
@@ -102,6 +103,7 @@
             query: q,
             language: "English",
             default_city: this.getDefaultCity(),
+            mode: this.getMode(),
           }),
         });
         if (!resp.ok) {
@@ -114,7 +116,7 @@
           role: "assistant",
           text: data.reply || "No response received.",
           speechText: data.speech_text || data.reply,
-          agentName,
+          agentName: `${agentName} // ${data.engine === "gemini" ? "GEMINI" : "RULE-BASED DEMO"}`,
           engine: data.engine,
         });
 

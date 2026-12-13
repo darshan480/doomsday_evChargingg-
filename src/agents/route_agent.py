@@ -157,6 +157,7 @@ def recommend_top_stations(
 
     keep_cols = [
         "Station ID",
+        "Station Operator",
         "Address",
         "Latitude",
         "Longitude",

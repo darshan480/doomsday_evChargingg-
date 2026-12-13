@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BEDROCK // EVORA — Cyber-Doom EV Rescue & Voice Routing Command</title>
+  <title>EV PULSE AI — Predict. Decide. Route. Adapt.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -14,8 +14,8 @@
       --bg-obsidian-strong: rgba(7, 11, 18, 0.90);
       --border-emerald: rgba(16, 185, 129, 0.30);
       --border-subtle: rgba(148, 163, 184, 0.18);
-      --emerald: #10B981;
-      --cyan: #22D3EE;
+      --emerald: #22D3EE;
+      --cyan: #67E8F9;
       --amber: #F59E0B;
       --crimson: #EF4444;
       --text-main: #F8FAFC;
@@ -55,7 +55,7 @@
       position: relative;
       z-index: 2;
       max-width: 1520px;
-      margin: 0 auto;
+      margin: 0 20px 0 238px;
       padding: 16px 22px 42px;
     }
 
@@ -70,12 +70,18 @@
 
     .top-hud {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 14px 20px;
-      margin-bottom: 18px;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 18px;
+      padding: 18px 14px;
+      position: fixed;
+      z-index: 5;
+      left: 14px;
+      top: 14px;
+      bottom: 14px;
+      width: 204px;
+      overflow-y: auto;
       border-left: 4px solid var(--emerald);
     }
 
@@ -116,7 +122,7 @@
 
     .nav-tabs {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 8px;
       background: rgba(5, 9, 15, 0.72);
       padding: 5px;
@@ -128,7 +134,8 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 8px 14px;
+      padding: 11px 12px;
+      text-align: left;
       border-radius: 9px;
       font-family: "Space Grotesk", sans-serif;
       font-size: 0.86rem;
@@ -148,7 +155,16 @@
     .hud-controls {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
+      margin-top: auto;
+    }
+
+    @media (max-width: 860px) {
+      .app-shell { margin: 0; padding: 10px; }
+      .top-hud { position: relative; inset: auto; width: auto; height: auto; overflow: visible; flex-direction: row; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+      .nav-tabs { flex-direction: row; flex-wrap: wrap; }
+      .hud-controls { margin-top: 0; }
     }
 
     .status-pill {
@@ -201,7 +217,7 @@
       gap: 14px;
       padding: 16px 20px;
       margin-bottom: 16px;
-      background: linear-gradient(120deg, rgba(16, 185, 129, 0.13), rgba(8, 13, 21, 0.85) 55%, rgba(34, 211, 238, 0.10));
+      background: linear-gradient(120deg, rgba(34, 211, 238, 0.13), rgba(8, 13, 21, 0.85) 55%, rgba(34, 211, 238, 0.10));
     }
     .hero-mission h2 {
       margin: 0 0 4px;
@@ -218,7 +234,7 @@
 
     .rescue-grid {
       display: grid;
-      grid-template-columns: 420px 1fr;
+      grid-template-columns: minmax(310px, 420px) minmax(0, 1fr);
       gap: 18px;
       align-items: start;
     }
@@ -467,6 +483,9 @@
       padding-top: 6px;
     }
 
+    .data-note { color: #a8b9c9; font-size: .76rem; line-height: 1.5; padding: 8px 10px; border-left: 2px solid var(--cyan); background: rgba(34,211,238,.06); border-radius: 0 8px 8px 0; }
+    .map-origin-row { display:flex; justify-content:space-between; gap:10px; align-items:center; margin: 8px 0 12px; }
+
     /* Stress Test & Telemetry KPIs */
     .kpi-grid {
       display: grid;
@@ -564,22 +583,23 @@
     <!-- TOP HUD HEADER -->
     <header class="glass top-hud">
       <div class="brand-wrap">
-        <div class="brand-emblem">EV</div>
+        <div class="brand-emblem">P</div>
         <div>
-          <h1 class="brand-title">BEDROCK // EVORA COMMAND</h1>
-          <p class="brand-sub">Smart EV Rescue Router, Alexa Voice AI &amp; Doomsday Grid Triage</p>
+          <h1 class="brand-title">EV PULSE AI</h1>
+          <p class="brand-sub">Predict. Decide. Route. Adapt.</p>
         </div>
       </div>
 
       <nav class="nav-tabs" aria-label="Primary sections">
-        <button class="nav-btn active" data-tab="rescue">EV Rescue &amp; Voice Router</button>
-        <button class="nav-btn" data-tab="stress">Disaster Stress-Test</button>
-        <button class="nav-btn" data-tab="telemetry">5,000-Station Telemetry</button>
+        <button class="nav-btn active" data-tab="rescue">01 &nbsp; Driver Command</button>
+        <button class="nav-btn" data-tab="stress">02 &nbsp; Digital Twin / BEDROCK</button>
+        <button class="nav-btn" data-tab="telemetry">03 &nbsp; Network Operations</button>
+        <button class="nav-btn" data-tab="ai">04 &nbsp; AI Assistant</button>
       </nav>
 
       <div class="hud-controls">
-        <span id="hud-mode-pill" class="status-pill">NORMAL WATCH // GRID LIVE</span>
-        <button id="toggle-bg-btn" class="btn-ghost" type="button">Motion BG: ON</button>
+        <span id="hud-mode-pill" class="status-pill">DEMO DATA // SIM READY</span>
+        <button id="toggle-bg-btn" class="btn-ghost" type="button">Motion: ON</button>
       </div>
     </header>
 
@@ -587,14 +607,14 @@
     <section id="tab-rescue" class="view-section active">
       <div class="glass hero-mission">
         <div>
-          <h2>Rising EV Demand + Grid Blackouts: Instant Driver Rescue &amp; Capacity-Aware Routing</h2>
+          <h2>Driver Command Centre</h2>
           <p>
-            Instead of blindly sending drivers to the nearest offline or jammed station, BEDROCK checks battery reachability,
-            live congestion, charger kW, and disaster outages in milliseconds — or answers you directly by voice.
+            Compare compatible stations using battery range, listed capacity and price, and the seeded demand model.
+            Route distances and waiting times are estimates from the project's simulated environment.
           </p>
         </div>
         <div style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:#6EE7B7;">
-          <span id="hero-city-stat">15 Metro Grids Active &bull; 5,000 Stations</span>
+          <span id="hero-city-stat">15 city labels &bull; 5,000 dataset rows</span>
         </div>
       </div>
 
@@ -603,12 +623,12 @@
           <!-- Driver Routing Controls -->
           <div class="glass panel">
             <div class="panel-title">
-              <span>DRIVER RESCUE CONSOLE</span>
+              <span>CHARGING ROUTE PLANNER</span>
               <span id="range-badge" style="font-size:0.75rem;color:#22D3EE;font-family:'JetBrains Mono',monospace;">54.0 km range</span>
             </div>
             <div class="form-grid">
               <div class="form-field">
-                <label for="route-city">City</label>
+                <label for="route-city">Demo city</label>
                 <select id="route-city"></select>
               </div>
               <div class="form-field">
@@ -655,14 +675,17 @@
           <!-- Alexa-Style Voice & Chat Assistant -->
           <div class="glass panel voice-dock">
             <div class="panel-title">
-              <span>BEDROCK VOICE AI (ALEXA MODE)</span>
-              <button id="voice-mute-btn" class="btn-ghost" type="button">Voice Out: ON</button>
+              <span>EV PULSE AGENT</span>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <select id="agent-mode" aria-label="Agent mode" style="width:auto;margin:0;"><option value="driver">Driver mode</option><option value="operator">Operator mode</option></select>
+                <button id="voice-mute-btn" class="btn-ghost" type="button">Voice: ON</button>
+              </div>
             </div>
             <div class="voice-hero">
               <button id="voice-orb-btn" class="alexa-orb" type="button" title="Tap to speak your question">MIC</button>
               <div>
                 <div id="voice-status" class="voice-status-text">Tap MIC and ask out loud, or click a quick command</div>
-                <div class="voice-sub">Powered by BEDROCK Orchestrator &amp; Web Speech API</div>
+                <div class="voice-sub">Grounded backend tools &middot; optional Gemini &middot; browser speech optional</div>
               </div>
             </div>
 
@@ -674,8 +697,8 @@
 
             <div id="chat-log" class="chat-log">
               <div class="msg assistant">
-                <div class="msg-tag">BEDROCK VOICE READY</div>
-                <div>Ask me for the fastest charger, blackout survival routes, or high-risk stations in any city. I compute live grounded answers and speak them aloud.</div>
+                <div class="msg-tag">DEMO AGENT READY</div>
+                <div>Ask for compatible charging recommendations or simulated network incident analysis. Answers use project calculations; station data is not live.</div>
               </div>
             </div>
 
@@ -690,13 +713,18 @@
         <div>
           <div class="glass panel">
             <div class="panel-title">
-              <span id="map-title">LIVE TACTICAL ROUTING MAP // MUMBAI</span>
+              <span id="map-title">STATION MAP // MUMBAI</span>
               <span id="map-legend" style="font-size:0.74rem;color:var(--text-muted);">
-                <span style="color:#22D3EE;">&#9679;</span> Top Safe Routes &nbsp;
-                <span style="color:#10B981;">&#9679;</span> Working &nbsp;
-                <span style="color:#EF4444;">&#9679;</span> Failed/Blackout
+                <span style="color:#22D3EE;">&#9679;</span> Recommended &nbsp;
+                <span style="color:#10B981;">&#9679;</span> Listed &nbsp;
+                <span style="color:#EF4444;">&#9679;</span> Simulated outage
               </span>
             </div>
+            <div class="map-origin-row">
+              <span id="origin-label" class="data-note">Start: city centre. Click map to set a start point.</span>
+              <button id="origin-reset" class="btn-ghost" type="button">Reset start</button>
+            </div>
+            <div class="data-note">Map markers use repository coordinates. Line overlays show straight-line direction only; displayed distance uses a 1.3× estimate, not road geometry.</div>
             <div id="rescue-map"></div>
             <div id="route-cards" class="route-cards"></div>
           </div>
@@ -708,10 +736,11 @@
     <section id="tab-stress" class="view-section">
       <div class="glass panel">
         <div class="panel-title">
-          <span>DOOMSDAY STRESS-TEST: BASELINE NEAREST VS. BEDROCK CAPACITY-AWARE TRIAGE</span>
-          <span style="font-size:0.75rem;color:var(--amber);">SIMULATED DEMAND &amp; CASCADE ENGINE</span>
+          <span>DIGITAL TWIN &middot; NEAREST VS. BEDROCK ALLOCATION</span>
+          <span style="font-size:0.75rem;color:var(--amber);">REPRODUCIBLE SIMULATION</span>
         </div>
-        <div class="form-grid" style="grid-template-columns: 1fr 1fr 1fr auto; align-items: end;">
+        <div class="data-note" style="margin-bottom:12px;">All EV arrivals, outages, waiting times and recovery outcomes below are simulated. This is not live network telemetry.</div>
+        <div class="form-grid" style="grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); align-items: end;">
           <div class="form-field">
             <label for="sim-city">Metro City</label>
             <select id="sim-city"></select>
@@ -719,26 +748,47 @@
           <div class="form-field">
             <label for="sim-scenario">Disaster Scenario</label>
             <select id="sim-scenario">
-              <option value="blackout">blackout (zone failure)</option>
-              <option value="random_failure">random_failure (age + maint)</option>
-              <option value="evacuation">evacuation (edge surge)</option>
-              <option value="combined">combined (doomsday)</option>
-              <option value="normal">normal (rush hour baseline)</option>
+              <option value="combined">Combined crisis</option>
+              <option value="station_failure">Selected station failure</option>
+              <option value="blackout">Blackout zone</option>
+              <option value="demand_surge">Demand surge</option>
+              <option value="random_failure">Random station failures</option>
+              <option value="evacuation">Evacuation</option>
+              <option value="normal">Normal operation</option>
             </select>
+          </div>
+          <div class="form-field" id="station-failure-wrap" style="display:none;">
+            <label for="sim-station">Station to fail</label>
+            <select id="sim-station"></select>
+          </div>
+          <div class="form-field" id="surge-wrap" style="display:none;">
+            <label for="sim-surge">Demand share: <span id="sim-surge-label">25%</span></label>
+            <input id="sim-surge" type="range" min="15" max="60" value="25" />
           </div>
           <div class="form-field">
             <label for="sim-seed">Random Seed</label>
             <input id="sim-seed" type="number" value="0" min="0" max="999" />
           </div>
-          <button id="run-sim-btn" class="cta-btn" type="button" style="margin-top:0;width:auto;padding:10px 22px;">RUN STRESS-TEST</button>
+          <button id="run-sim-btn" class="cta-btn" type="button" style="margin-top:0;width:auto;padding:10px 22px;">RUN DIGITAL TWIN</button>
         </div>
 
         <div id="sim-results-area" style="margin-top:16px;"></div>
       </div>
     </section>
 
-    <!-- SECTION 3: 5,000-STATION TELEMETRY & DATA DASHBOARD -->
+    <section id="tab-ai" class="view-section">
+      <div class="glass hero-mission">
+        <div><h2>Agentic AI Workspace</h2><p>Ask for driver recommendations or operator incident analysis. Responses use deterministic project tools; Gemini is used only when configured.</p></div>
+      </div>
+      <div id="assistant-mount"></div>
+    </section>
+
+    <!-- SECTION 3: STATION METADATA & NETWORK OPERATIONS -->
     <section id="tab-telemetry" class="view-section">
+      <div class="glass hero-mission">
+        <div><h2>Network Operations Centre</h2><p>Explore station distribution and heuristic infrastructure indicators derived from the packaged dataset.</p></div>
+      </div>
+      <div class="data-note" style="margin-bottom:12px;">Static metadata only: no live occupancy, operational status, or measured network telemetry is connected. Risk and routing scores are project heuristics.</div>
       <div class="glass filter-bar">
         <div class="form-field">
           <label for="tel-city">City</label>
@@ -845,19 +895,21 @@
     let mapLayerGroup = null;
     let lastTelemetryRows = [];
     let bootstrapData = null;
+    let chosenOrigin = null;
+    document.getElementById("assistant-mount").appendChild(document.querySelector(".voice-dock"));
 
     function updateHudMode(modeStr) {
       bgEngine.setMode(modeStr);
       const pill = document.getElementById("hud-mode-pill");
       pill.classList.remove("blackout", "evacuation");
-      if (modeStr === "blackout" || modeStr === "random_failure") {
+      if (modeStr === "blackout" || modeStr === "random_failure" || modeStr === "station_failure") {
         pill.classList.add("blackout");
-        pill.textContent = "GRID ALERT // OUTAGE TRIAGE";
+        pill.textContent = "SIMULATED OUTAGE // TRIAGE";
       } else if (modeStr === "evacuation" || modeStr === "combined") {
         pill.classList.add("evacuation");
-        pill.textContent = "DOOMSDAY EVACUATION // PRIORITY SURVIVAL";
+        pill.textContent = "SIMULATED CRISIS // BEDROCK ACTIVE";
       } else {
-        pill.textContent = "NORMAL WATCH // GRID LIVE";
+        pill.textContent = "DEMO DATA // SIM READY";
       }
     }
 
@@ -869,6 +921,7 @@
         btn.classList.add("active");
         const target = btn.getAttribute("data-tab");
         document.getElementById("tab-" + target).classList.add("active");
+        if (target === "ai") document.getElementById("assistant-mount").appendChild(document.querySelector(".voice-dock"));
         if (target === "rescue" && map) {
           setTimeout(() => map.invalidateSize(), 120);
         }
@@ -915,6 +968,11 @@
         maxZoom: 19,
       }).addTo(map);
       mapLayerGroup = L.layerGroup().addTo(map);
+      map.on("click", (event) => {
+        chosenOrigin = { lat: Number(event.latlng.lat.toFixed(5)), lon: Number(event.latlng.lng.toFixed(5)) };
+        document.getElementById("origin-label").textContent = `Start: ${chosenOrigin.lat}, ${chosenOrigin.lon}`;
+        runRoutingAgent();
+      });
     }
 
     function renderRoutingResult(payload) {
@@ -924,7 +982,7 @@
       const city = rec.city || document.getElementById("route-city").value;
 
       document.getElementById("map-title").textContent =
-        `LIVE TACTICAL ROUTING MAP // ${city.toUpperCase()} (${payload.failed_count || 0} FAILED / ${payload.total_city_stations || stations.length} TOTAL)`;
+        `STATION MAP // ${city.toUpperCase()} (${payload.failed_count || 0} SIMULATED OUT / ${payload.total_city_stations || stations.length} ROWS)`;
 
       if (map && mapLayerGroup) {
         mapLayerGroup.clearLayers();
@@ -1006,7 +1064,7 @@
           </div>
           <div class="route-meta">
             <b>${r["Station Operator"]}</b> &bull; ${r["Charging Capacity (kW)"]} kW &bull; $${Number(r["Cost (USD/kWh)"]).toFixed(2)}/kWh<br/>
-            Road: <b>${Number(r.road_km).toFixed(1)} km</b> &bull; Sim Wait: <b>${Number(r.predicted_wait_min).toFixed(1)}m</b> &bull; Est Cost: <b>$${Number(r.estimated_cost_usd).toFixed(2)}</b>
+            Est. distance: <b>${Number(r.road_km).toFixed(1)} km</b> &bull; Sim. wait: <b>${Number(r.predicted_wait_min).toFixed(1)}m</b> &bull; Est. cost: <b>$${Number(r.estimated_cost_usd).toFixed(2)}</b>
           </div>
           <div class="route-reason">${r.reason || ""}</div>
         </div>
@@ -1027,16 +1085,31 @@
             mode: document.getElementById("route-mode").value,
             hour: Number(document.getElementById("route-hour").value),
             scenario: document.getElementById("route-scenario").value,
+            user_lat: chosenOrigin?.lat ?? null,
+            user_lon: chosenOrigin?.lon ?? null,
             top_k: 4,
           }),
         });
         const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || `HTTP ${resp.status}`);
         renderRoutingResult(data);
+      } catch (err) {
+        document.getElementById("route-cards").innerHTML = `<div class="route-card" style="grid-column:1/-1;border-color:#EF4444;color:#FCA5A5;">Routing request failed: ${String(err.message).replace(/</g,"&lt;")}</div>`;
       } finally {
-        btn.textContent = "RUN BEDROCK ROUTING AGENT";
+        btn.textContent = "FIND CHARGERS";
       }
     }
     document.getElementById("run-route-btn").addEventListener("click", runRoutingAgent);
+    document.getElementById("route-city").addEventListener("change", () => {
+      chosenOrigin = null;
+      document.getElementById("origin-label").textContent = "Start: city centre. Click map to set a start point.";
+      runRoutingAgent();
+    });
+    document.getElementById("origin-reset").addEventListener("click", () => {
+      chosenOrigin = null;
+      document.getElementById("origin-label").textContent = "Start: city centre. Click map to set a start point.";
+      runRoutingAgent();
+    });
 
     // Voice & Chat Assistant Wiring
     const chatLog = document.getElementById("chat-log");
@@ -1045,6 +1118,7 @@
 
     const assistant = new BedrockVoiceAssistant({
       getDefaultCity: () => document.getElementById("route-city").value || "Mumbai",
+      getMode: () => document.getElementById("agent-mode").value,
       onStateChange: (state, label) => {
         voiceOrb.classList.remove("listening", "thinking", "speaking");
         if (state !== "idle") voiceOrb.classList.add(state);
@@ -1089,25 +1163,29 @@
       chip.addEventListener("click", () => assistant.ask(chip.getAttribute("data-q"), true));
     });
 
-    // Section 2: Stress Test
+    // Section 2: Digital Twin with real nearest-vs-BEDROCK simulation
     async function runStressTest() {
       const area = document.getElementById("sim-results-area");
-      area.innerHTML = '<div style="color:#94A3B8;padding:12px;">Running multi-round cascade simulation...</div>';
+      area.innerHTML = '<div style="color:#94A3B8;padding:12px;">Running seeded Digital Twin and BEDROCK allocation...</div>';
       const city = document.getElementById("sim-city").value;
       const scenario = document.getElementById("sim-scenario").value;
       const seed = Number(document.getElementById("sim-seed").value || 0);
       updateHudMode(scenario);
 
-      const resp = await fetch("/api/emergency", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ city, scenario, seed }),
-      });
-      const res = await resp.json();
-      const n = res.nearest || {};
-      const b = res.bedrock || {};
+      try {
+        const resp = await fetch("/api/digital-twin/run", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ city, scenario, seed,
+            station_id: document.getElementById("sim-station").value || null,
+            arrival_share: Number(document.getElementById("sim-surge").value) / 100 }),
+        });
+        const res = await resp.json();
+        if (!resp.ok) throw new Error(res.detail || `HTTP ${resp.status}`);
+        const n = res.nearest || {};
+        const b = res.bedrock || {};
+        const failedCount = (res.affected_stations || []).filter(st => st.failed).length;
 
-      area.innerHTML = `
+        area.innerHTML = `
         <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);">
           <div class="kpi-card">
             <div class="kpi-label">Drivers Rescued</div>
@@ -1120,12 +1198,12 @@
             <div class="kpi-sub">${n.stranded_pct}% -> ${b.stranded_pct}% stranded</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Failed Stations</div>
-            <div class="kpi-val" style="color:#F59E0B;">${b.n_failed}</div>
+            <div class="kpi-label">Affected Stations</div>
+            <div class="kpi-val" style="color:#F59E0B;">${failedCount}</div>
             <div class="kpi-sub">scenario: ${res.scenario}</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Cascade Collapse Rounds</div>
+            <div class="kpi-label">Cascade Rounds</div>
             <div class="kpi-val">${n.cascade_rounds} vs ${b.cascade_rounds}</div>
             <div class="kpi-sub">Baseline vs BEDROCK</div>
           </div>
@@ -1150,9 +1228,39 @@
             </div>
           </div>
         </div>
-      `;
+        <div class="data-note">Seed ${res.seed} &middot; demand share ${(res.arrival_share * 100).toFixed(0)}% &middot; ${(res.affected_evs || []).length} EV records shown (capped at 150) &middot; ${res.unserved_demand} unserved after BEDROCK. Scenario outcome is simulated.</div>
+        <div class="table-wrap" style="margin-top:12px;max-height:260px;"><table><thead><tr><th>EV</th><th>Battery</th><th>Assignment</th><th>Status</th><th>Sim wait</th></tr></thead><tbody>
+          ${(res.affected_evs || []).slice(0,12).map(ev => `<tr><td>${ev.driver_id}</td><td>${ev.battery_pct}%</td><td>${ev.assigned_station_id || "—"}</td><td>${ev.status}</td><td>${ev.wait_min}m</td></tr>`).join("")}
+        </tbody></table></div>
+        `;
+      } catch (err) {
+        area.innerHTML = `<div class="data-note" style="border-color:#EF4444;color:#FCA5A5;">Simulation failed: ${String(err.message).replace(/</g,"&lt;")}</div>`;
+      }
     }
     document.getElementById("run-sim-btn").addEventListener("click", runStressTest);
+    function updateTwinControls() {
+      const scenario = document.getElementById("sim-scenario").value;
+      document.getElementById("station-failure-wrap").style.display = scenario === "station_failure" ? "flex" : "none";
+      document.getElementById("surge-wrap").style.display = scenario === "demand_surge" ? "flex" : "none";
+    }
+    async function loadSimulationStations() {
+      const city = document.getElementById("sim-city").value;
+      const select = document.getElementById("sim-station");
+      select.innerHTML = '<option>Loading stations...</option>';
+      try {
+        const response = await fetch(`/api/stations?city=${encodeURIComponent(city)}`);
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.detail || `HTTP ${response.status}`);
+        select.innerHTML = payload.stations.map(st => `<option value="${st.station_id}">${st.station_id} · ${st.kw} kW · ${st.connectors}</option>`).join("");
+      } catch (error) {
+        select.innerHTML = '<option value="">Station list unavailable</option>';
+      }
+    }
+    document.getElementById("sim-scenario").addEventListener("change", updateTwinControls);
+    document.getElementById("sim-city").addEventListener("change", loadSimulationStations);
+    document.getElementById("sim-surge").addEventListener("input", (event) => {
+      document.getElementById("sim-surge-label").textContent = `${event.target.value}%`;
+    });
 
     // Section 3: 5,000-Station Telemetry & SVG Charts
     function renderHorizontalBars(svgId, rows, labelKey, valKey, colorHex) {
@@ -1249,7 +1357,7 @@
 
       document.getElementById("tel-kpis").innerHTML = `
         <div class="kpi-card"><div class="kpi-label">Total Stations</div><div class="kpi-val">${(k.total_stations || 0).toLocaleString()}</div><div class="kpi-sub">${k.fragile_nodes_count || 0} fragile (${k.fragile_share_pct || 0}%)</div></div>
-        <div class="kpi-card"><div class="kpi-label">Avg Daily Users</div><div class="kpi-val">${k.avg_daily_users || 0}</div><div class="kpi-sub">mean users / day</div></div>
+        <div class="kpi-card"><div class="kpi-label">Listed Daily Usage</div><div class="kpi-val">${k.avg_daily_users || 0}</div><div class="kpi-sub">dataset field, unverified</div></div>
         <div class="kpi-card"><div class="kpi-label">Users Per Spot</div><div class="kpi-val">${k.avg_users_per_spot || 0}</div><div class="kpi-sub">congestion pressure</div></div>
         <div class="kpi-card"><div class="kpi-label">Grid-Bound Share</div><div class="kpi-val">${k.grid_bound_share_pct || 0}%</div><div class="kpi-sub">Renewable == 'No'</div></div>
         <div class="kpi-card"><div class="kpi-label">Avg Cost</div><div class="kpi-val">$${Number(k.avg_cost_usd || 0).toFixed(3)}</div><div class="kpi-sub">USD / kWh</div></div>
@@ -1298,6 +1406,7 @@
     async function boot() {
       initMap();
       const resp = await fetch("/api/bootstrap");
+      if (!resp.ok) throw new Error(`API bootstrap failed: HTTP ${resp.status}`);
       bootstrapData = await resp.json();
 
       const cityOpts = bootstrapData.real_cities.map((c) => `<option value="${c}">${c}</option>`).join("");
@@ -1307,6 +1416,8 @@
         document.getElementById("route-city").value = "Mumbai";
         document.getElementById("sim-city").value = "Mumbai";
       }
+      await loadSimulationStations();
+      updateTwinControls();
 
       document.getElementById("tel-city").innerHTML =
         '<option value="">All Cities (5,000)</option>' +
@@ -1325,10 +1436,14 @@
         bootstrapData.perimeter_bands.map((c) => `<option value="${c}">${c}</option>`).join("");
 
       syncSliderReadouts();
+      document.getElementById("hero-city-stat").textContent = `${bootstrapData.real_cities.length} city labels · ${bootstrapData.total_stations.toLocaleString()} dataset rows`;
       await runRoutingAgent();
     }
 
-    boot();
+    boot().catch((error) => {
+      document.getElementById("hero-city-stat").textContent = `Backend unavailable: ${error.message}`;
+      document.getElementById("hero-city-stat").style.color = "#FCA5A5";
+    });
   </script>
 </body>
 </html>

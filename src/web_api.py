@@ -8,7 +8,7 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -30,7 +30,7 @@ from src.sim.simulator import VALID_SCENARIOS, get_city_stations
 
 WEB_DIR = Path(__file__).resolve().parent / "web"
 
-app = FastAPI(title="BEDROCK // EVORA Doomsday EV Command API", version="2.0.0")
+app = FastAPI(title="EV PULSE AI — Predictive EV Charging Intelligence", version="3.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -100,10 +100,19 @@ class EmergencyRequest(BaseModel):
     seed: int = 0
 
 
+class DigitalTwinRequest(BaseModel):
+    city: str = "Mumbai"
+    scenario: str = "combined"
+    seed: int = Field(default=0, ge=0, le=999999)
+    station_id: str | None = None
+    arrival_share: float = Field(default=0.25, ge=0.01, le=0.60)
+
+
 class ChatRequest(BaseModel):
     query: str
     language: str = "English"
     default_city: str = "Mumbai"
+    mode: str = "driver"
 
 
 class TelemetryRequest(BaseModel):
@@ -154,6 +163,36 @@ def bootstrap() -> dict[str, Any]:
         "scenarios": list(VALID_SCENARIOS),
         "km_per_battery_pct": config.KM_PER_BATTERY_PCT,
     }
+
+
+@app.get("/api/stations")
+def station_inventory(city: str = Query(default="Mumbai")) -> dict[str, Any]:
+    """Return city station metadata; source records are not verified live locations."""
+    try:
+        stations = get_city_stations(city)
+        return {
+            "city": city,
+            "count": int(len(stations)),
+            "data_source": "repository static station metadata; synthetic/demo-oriented and not independently verified",
+            "live_status_available": False,
+            "stations": [
+                {
+                    "station_id": str(row["Station ID"]),
+                    "lat": float(row["Latitude"]),
+                    "lon": float(row["Longitude"]),
+                    "operator": str(row["Station Operator"]),
+                    "charger_type": str(row["Charger Type"]),
+                    "kw": int(row["Charging Capacity (kW)"]),
+                    "connectors": str(row["Connector Types"]),
+                    "cost_usd": float(row["Cost (USD/kWh)"]),
+                    "availability_label": str(row["Availability"]),
+                    "spots": int(row["Parking Spots"]),
+                }
+                for _, row in stations.iterrows()
+            ],
+        }
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.post("/api/route")
@@ -250,12 +289,101 @@ def emergency_simulation(req: EmergencyRequest) -> dict[str, Any]:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+@app.post("/api/bedrock/compare")
+def bedrock_compare(req: EmergencyRequest) -> dict[str, Any]:
+    """Run existing nearest vs BEDROCK allocation on a reproducible simulated wave."""
+    return emergency_simulation(req)
+
+
+@app.post("/api/digital-twin/run")
+def run_digital_twin(req: DigitalTwinRequest) -> dict[str, Any]:
+    """Run the existing seeded simulator for a selected disruption or demand surge."""
+    supported = {"normal", "station_failure", "blackout", "demand_surge", "random_failure", "evacuation", "combined"}
+    if req.scenario not in supported:
+        raise HTTPException(status_code=422, detail=f"Unknown scenario. Choose one of: {sorted(supported)}")
+
+    sim_scenario = req.scenario
+    failed_ids: list[str] = []
+    arrival_share: float | None = None
+    if req.scenario == "station_failure":
+        if not req.station_id:
+            raise HTTPException(status_code=422, detail="station_id is required for station_failure")
+        city_stations = get_city_stations(req.city)
+        if req.station_id not in set(city_stations["Station ID"].astype(str)):
+            raise HTTPException(status_code=422, detail=f"Station {req.station_id} is not in {req.city}")
+        sim_scenario = "normal"
+        failed_ids = [req.station_id]
+    elif req.scenario == "demand_surge":
+        sim_scenario = "normal"
+        arrival_share = req.arrival_share
+
+    try:
+        result = run_emergency_comparison(
+            city=req.city,
+            scenario=sim_scenario,
+            seed=req.seed,
+            broken_station_ids=failed_ids,
+            arrival_share=arrival_share,
+            return_details=True,
+        )
+        nearest = result["nearest"]
+        bedrock = result["bedrock"]
+        drivers = bedrock.pop("drivers_df")
+        stations = bedrock.pop("stations_df")
+        nearest_drivers = nearest.pop("drivers_df")
+        nearest.pop("stations_df", None)
+        served = int((drivers["status"] == "served").sum())
+        unserved = int((drivers["status"] != "served").sum())
+        result.update({
+            "requested_scenario": req.scenario,
+            "scenario": req.scenario,
+            "simulator_scenario": sim_scenario,
+            "city": req.city,
+            "seed": req.seed,
+            "is_simulated": True,
+            "arrival_share": arrival_share if arrival_share is not None else config.ARRIVAL_SHARE,
+            "before_nearest": {
+                "served": int((nearest_drivers["status"] == "served").sum()),
+                "unserved": int((nearest_drivers["status"] != "served").sum()),
+                "stranded_pct": nearest["stranded_pct"],
+                "avg_wait_min": nearest["avg_wait_min"],
+            },
+            "after_bedrock": {
+                "served": served,
+                "unserved": unserved,
+                "stranded_pct": bedrock["stranded_pct"],
+                "avg_wait_min": bedrock["avg_wait_min"],
+            },
+            "affected_evs": drivers.head(150).to_dict(orient="records"),
+            "affected_stations": stations.to_dict(orient="records"),
+            "unserved_demand": unserved,
+        })
+        result["nearest"] = nearest
+        result["bedrock"] = bedrock
+        return _to_json_safe(result)
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/api/network/analytics")
+def network_analytics(city: str | None = None) -> dict[str, Any]:
+    """Return existing station metadata KPIs and explicitly mark them as non-live."""
+    request = TelemetryRequest(cities=[city] if city else [], limit=100)
+    result = telemetry_dashboard(request)
+    result["data_status"] = "static repository metadata; not live telemetry"
+    result["live_occupancy_available"] = False
+    return result
+
+
 @app.post("/api/chat")
 def voice_or_text_chat(req: ChatRequest) -> dict[str, Any]:
     q = (req.query or "").strip()
     if not q:
         raise HTTPException(status_code=400, detail="Query cannot be empty.")
+    if req.mode not in {"driver", "operator"}:
+        raise HTTPException(status_code=422, detail="mode must be 'driver' or 'operator'")
     out = orchestrate_query(query=q, language=req.language, default_city=req.default_city)
+    out["mode"] = req.mode
     out["speech_text"] = _strip_for_speech(out.get("reply", ""))
     return _to_json_safe(out)
 
