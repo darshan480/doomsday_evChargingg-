@@ -128,3 +128,116 @@ Running the full city simulator every time a single driver asks "how long is the
   **A:** A random row split would leak the same city's station geometry across train and test. Holding out entire cities tests true spatial generalization to cities the model has never seen.
 - **Q: Does this predict real-world EV wait times?**
   **A:** No—and we state that explicitly everywhere. Because the raw dataset has no timestamps, session logs, or live queues, this model learns the dynamics of our **SIMULATED** rush-hour demand and nearest-charger queuing.
+
+---
+
+## Phase 5: Route, Risk, and Wait-Predictor Agents
+
+### Real Output
+Ran `python -m src.agents.route_agent` on **Mumbai** (`battery=12%`, `connector=CCS`, `hour=17`, `104` eligible stations in range; waits **SIMULATED**):
+- **Fastest:** `#1 EVS04990` (7.66 km road, **44.7 min** total = 18.4m drive + 5.9m SIMULATED wait + 20.4m charge, $11.22, rel 36.0 High risk)
+- **Cheapest:** `#1 EVS02170` (15.1 km road, **$3.40** at $0.10/kWh, 138.8m total, rel 20.0 High risk)
+- **Greenest:** `#1 EVS04990` (Renewable energy, 44.7m total)
+- **Most Reliable:** `#1 EVS00359` (17.89 km road, reliability **83.5/100 Low risk**, Monthly maint., built 2023)
+
+### Plain-Words Explanation
+We wired together three plain Python agent functions:
+1. `wait_predictor.py`: loads our trained Random Forest to predict **SIMULATED** wait times for working, open stations in milliseconds.
+2. `risk_agent.py`: computes the 0–100 reliability score (`40% age + 40% maintenance + 20% rating`) and assigns `Low` / `Medium` / `High` risk badges.
+3. `route_agent.py`: filters stations that are working, open at the driver's hour, match the connector, and sit within battery range (`battery% × 3 km`), then ranks the top 3 in `Fastest`, `Cheapest`, `Greenest`, or `Most Reliable` mode with plain-English explanations.
+
+### Likely Judge Questions & Answers
+- **Q: Why does the Cheapest station (`EVS02170`) take 138.8 minutes total while Fastest (`EVS04990`) takes 44.7 minutes?**
+  **A:** `EVS02170` is a 22 kW charger ($0.10/kWh -> 92.7 min to add 34 kWh), whereas `EVS04990` charges at our assumed 100 kW vehicle cap (20.4 min) for $11.22. Showing all three time components (`drive + SIMULATED wait + charge`) and cost lets drivers make an informed trade-off.
+- **Q: How do you handle the 2,595 AC stations listed above 22 kW?**
+  **A:** We keep the raw kW values unchanged and attach a transparent warning (`Note: dataset flags AC >22 kW`) in the station's reason whenever applicable.
+
+---
+
+## Phase 6: Streamlit Web App (Find a Charger, Emergency & About the Data)
+
+### Real Output
+- Emergency agent check (`run_emergency_comparison('Mumbai', 'blackout', seed=0)`):
+  - `nearest`: **34.61%** stranded, `10.33` min avg wait, `18` failed stations (**SIMULATED**)
+  - `bedrock`: **0.19%** stranded, `8.29` min avg wait, `18` failed stations (**SIMULATED**)
+  - Reduction: **-34.42 pp** (~**928 drivers rescued** in this single blackout run).
+- Streamlit headless server check (`streamlit run app.py --server.headless true --server.port 8502`):
+  - `Uvicorn server started on :::8502`
+  - `Streamlit HTTP Status: 200, Content Length: 7863` (zero errors).
+
+### Plain-Words Explanation
+We built the Streamlit multipage interface (`app.py` + `src/ui/views.py`) with interactive Folium maps:
+- **Find a Charger:** lets a driver pick a city, click anywhere on the map (or use city centre), set battery %, connector, mode (`Fastest`, `Cheapest`, `Greenest`, `Most Reliable`), and hour, then displays the top 3 reachable stations with straight-line map connections, drive + SIMULATED wait + charge breakdown, cost, reliability badge, and plain-English reasons.
+- **Emergency & Rerouting:** lets you pick any of the 5 disaster scenarios, report extra stations broken (`forced_failed_ids`), inspect failed stations in red on the map, and compare Nearest vs BEDROCK side by side.
+- **About the Data:** shows all 4 EDA charts, the wait-model holdout metrics (`9.23 min MAE vs 15.74 min` guessing), and every `config.py` assumption.
+
+### Likely Judge Questions & Answers
+- **Q: Are the lines drawn on the Folium map actual driving routes?**
+  **A:** No, and the app explicitly states so on the page. Because the dataset contains no road graph, map lines are straight-line connections and road distance is simulated as `straight_line × 1.3`.
+- **Q: What happens when a user reports a station broken during an emergency?**
+  **A:** That station ID is added to `forced_failed_ids` in `run_scenario`, marking it failed for both `nearest` and `bedrock` so both policies immediately reroute around the outage.
+
+---
+
+## Phase 7: Chatbot Orchestrator & Offline Fallback
+
+### Real Output
+Ran `python -m src.agents.orchestrator` (without `GEMINI_API_KEY`, verifying the offline keyword/regex fallback across English & Hindi):
+- **English Route query** (`"Where can I charge fastest in Mumbai with 12% battery and CCS?"`) → `Route Agent` (`battery_pct=12.0, connector='CCS', mode='Fastest', hour=17`) → returned `EVS04990` (44.7m), `EVS01442` (50.9m), `EVS01917` (51.2m).
+- **English Disaster query** (`"What happens in a blackout in Berlin and how does BEDROCK reroute?"`) → `Emergency Agent` (`city='Berlin', scenario='blackout'`) → `Nearest` 47.7% stranded vs `BEDROCK` 0.0% stranded (~1,161 drivers rescued, **SIMULATED**).
+- **English Risk query** (`"Which stations in Toronto have high risk?"`) → `Risk Agent` (`city='Toronto'`) → 257 stations, mean reliability 52.2/100 (70 Low, 122 Medium, 65 High).
+- **Hindi Route query** (`"मुंबई में 15% बैटरी पर सबसे सस्ता चार्जर कहाँ मिलेगा?"`) → `Route Agent` (`city='Mumbai', battery_pct=15.0, mode='Cheapest'`) → returned grounded Hindi response with `EVS03474` ($3.25), `EVS03505` ($3.25), `EVS03410` ($3.25).
+
+### Plain-Words Explanation
+We built `src/agents/orchestrator.py` and the **Chat Assistant** page in Streamlit. When a valid `GEMINI_API_KEY` is configured in `.env`, Gemini uses native function calling (`google-genai`) to choose one of five grounded tools (`Route Agent`, `Emergency Agent`, `Wait Predictor`, `Risk Agent`, `Planner Agent`) and explains only the numbers returned by those tools. When offline or missing a key/quota, a regex/keyword router extracts city, battery %, connector, mode, and scenario in English or Hindi and formats grounded answers directly, while displaying a live **Agent Trace Panel** showing which agent ran, its inputs, and why.
+
+### Likely Judge Questions & Answers
+- **Q: How do you prevent Gemini from hallucinating fake charging stations or wait times?**
+  **A:** Gemini's system instruction forbids inventing numbers or station IDs and requires calling our Python tool functions. If Gemini responds without calling a tool, the orchestrator automatically falls back to a grounded tool call.
+- **Q: Does the chatbot still work during a hackathon Wi-Fi outage or API quota limit?**
+  **A:** Yes—any missing key, network error, or quota error triggers the deterministic keyword/regex fallback across both English and Hindi, and logs the exact fallback reason in the UI trace panel.
+
+---
+
+## Phase 8: Infrastructure Planner Agent & Streamlit Page
+
+### Real Output
+Ran `python -m src.agents.planner_agent` on **Mumbai** (`combined` scenario, `k_new=5`, `seed=0`, **SIMULATED**):
+- **Top 5 Critical Stations (Doom Score = extra stranded drivers if removed):**
+  1. `EVS00620` (+23 extra stranded, 10 spots, Medium risk)
+  2. `EVS04987` (+22 extra stranded, 10 spots, Medium risk)
+  3. `EVS02577` (+21 extra stranded, 9 spots, High risk)
+  4. `EVS00495` (+19 extra stranded, 10 spots, High risk)
+  5. `EVS00759` (+18 extra stranded, 8 spots, Medium risk)
+- **KMeans New Sites (clustered on BEDROCK unserved drivers):**
+  - `NEW-MUM-01` through `NEW-MUM-05` (clusters of 83 to 227 unserved drivers each; 8 spots, 150 kW each).
+- **Measured Re-Simulation Improvement:**
+  - `Nearest`: **60.75% → 59.31%** stranded (**-1.44 pp**, **58** extra drivers served)
+  - `BEDROCK`: **18.45% → 16.23%** stranded (**-2.22 pp**, **90** extra drivers served — 100% of the 90 usable slots added across the 5 new 8-spot sites!)
+
+### Plain-Words Explanation
+We added `src/agents/planner_agent.py` and the **Infrastructure Planner** page. First, it measures each high-load station's "doom score" (how many additional drivers get stranded if that single station fails). Next, it runs KMeans clustering on the coordinates of stranded drivers to place `k` new charging hubs right where demand gaps occur. Finally, it re-runs the exact same disaster seed with those new sites added (without altering the base city's failure or driver RNG stream) so planners see the measured drop in stranding.
+
+### Likely Judge Questions & Answers
+- **Q: How did you make sure adding new stations didn't accidentally change the disaster or driver locations in the re-simulation?**
+  **A:** In `src/sim/simulator.py`, initial station failures and driver draws are generated strictly from `base_stations_df` first using the seed, and `extra_stations_df` (with `Usage Stats = 0`) is appended afterward so before/after comparisons face the exact same disaster and drivers.
+- **Q: Why does BEDROCK rescue 90 drivers from 5 new 8-spot stations while Nearest rescues 58?**
+  **A:** Five 8-spot stations provide `5 × 18 = 90` slots within the 60-minute wait limit. BEDROCK routes drivers to fill 100% of those 90 slots, whereas Nearest leaves drivers to overload nearby legacy stations or miss the new hubs.
+
+---
+
+## Phase 9: Pitch Materials, Demo Script, Judge Q&A & Final README
+
+### Real Output
+Created and verified all hackathon presentation & documentation files:
+- `docs/PITCH_SLIDES.md` (8-slide pitch deck outline grounded in measured numbers)
+- `docs/DEMO_SCRIPT_3MIN.md` (timed 3-minute live Streamlit demo walkthrough)
+- `docs/JUDGE_QA.md` (10 anticipated judge questions with concise technical answers)
+- `README.md` (complete architecture, verified Mumbai & ML metrics, and setup/run commands)
+
+### Plain-Words Explanation
+We packaged everything needed for the hackathon presentation—a crisp 8-slide outline, a step-by-step 3-minute demo script, 10 tough judge Q&As, and a clear README so anyone can set up `.venv`, optionally add a Gemini key in `.env`, and run the 5-page Streamlit app.
+
+### Likely Judge Questions & Answers
+- **Q: What happens if time or Wi-Fi fails during the live demo?**
+  **A:** All 5 pages run 100% locally with precomputed EDA charts and our saved Random Forest model (`wait_rf_model.joblib`), and the Chat Assistant switches seamlessly to its English/Hindi keyword & regex fallback with zero internet or API quota required.

@@ -1,0 +1,316 @@
+Station ID,Latitude,Longitude,Address,Charger Type,Cost (USD/kWh),Availability,Distance to City (km),Usage Stats (avg users/day),Station Operator,Charging Capacity (kW),Connector Types,Installation Year,Renewable Energy Source,Reviews (Rating),Parking Spots,Maintenance Frequency,flag_synthetic_random_city,city,dist_from_city_median_km,flag_geo_outlier,flag_ac_above_22kw,flag_dc_low_kw,station_age_years,has_renewable,connector_list,is_verified_live_status
+EVS00005,19.119865,72.913368,"5704 Mumbai Ave, Mumbai",AC Level 2,0.11,9:00-18:00,9.76,19,EVgo,350,CCS,2015,Yes,3.7,6,Annually,False,Mumbai,8.27,False,True,False,11,True,CCS,False
+EVS00047,19.055518,72.88937,"2970 Mumbai Ave, Mumbai",AC Level 1,0.35,24/7,19.4,68,Ionity,50,"CCS, Tesla",2021,Yes,3.0,9,Quarterly,False,Mumbai,1.55,False,True,False,5,True,"CCS, Tesla",False
+EVS00056,19.118476,72.956977,"5574 Mumbai Ave, Mumbai",AC Level 2,0.18,6:00-22:00,11.91,50,ChargePoint,150,CCS,2013,Yes,4.2,4,Quarterly,False,Mumbai,9.96,False,True,False,13,True,CCS,False
+EVS00079,18.95993,72.979858,"3381 Mumbai Ave, Mumbai",DC Fast Charger,0.27,6:00-22:00,10.44,75,ChargePoint,350,"CHAdeMO, Tesla",2022,Yes,4.6,2,Annually,False,Mumbai,12.73,False,False,False,4,True,"CHAdeMO, Tesla",False
+EVS00108,18.97956,72.963574,"9772 Mumbai Ave, Mumbai",AC Level 2,0.11,6:00-22:00,3.14,43,Tesla,350,CCS,2020,Yes,5.0,7,Annually,False,Mumbai,9.96,False,True,False,6,True,CCS,False
+EVS00114,19.085914,72.847076,"1666 Mumbai Ave, Mumbai",AC Level 2,0.39,6:00-22:00,18.54,19,ChargePoint,50,"Tesla, Type 2",2022,Yes,3.5,9,Quarterly,False,Mumbai,7.13,False,True,False,4,True,"Tesla, Type 2",False
+EVS00135,19.053562,72.835112,"821 Mumbai Ave, Mumbai",DC Fast Charger,0.25,6:00-22:00,6.6,45,Greenlots,350,"Tesla, Type 2",2017,No,4.3,10,Quarterly,False,Mumbai,6.93,False,False,False,9,False,"Tesla, Type 2",False
+EVS00187,19.067347,72.861488,"5172 Mumbai Ave, Mumbai",DC Fast Charger,0.31,6:00-22:00,3.65,23,EVgo,50,Tesla,2011,No,4.4,9,Monthly,False,Mumbai,4.72,False,False,False,15,False,Tesla,False
+EVS00193,19.122767,72.980839,"4932 Mumbai Ave, Mumbai",AC Level 2,0.15,9:00-18:00,11.54,58,ChargePoint,50,Type 2,2011,No,4.9,2,Annually,False,Mumbai,11.96,False,True,False,15,False,Type 2,False
+EVS00210,19.073252,72.877056,"5565 Mumbai Ave, Mumbai",AC Level 2,0.33,24/7,4.19,70,Tesla,350,CHAdeMO,2010,No,3.4,3,Quarterly,False,Mumbai,3.87,False,True,False,16,False,CHAdeMO,False
+EVS00248,19.144849,72.898404,"3800 Mumbai Ave, Mumbai",DC Fast Charger,0.44,6:00-22:00,10.95,92,Tesla,150,"CCS, Type 2",2012,Yes,3.5,7,Quarterly,False,Mumbai,10.95,False,False,False,14,True,"CCS, Type 2",False
+EVS00259,19.058959,72.900589,"3146 Mumbai Ave, Mumbai",AC Level 2,0.17,24/7,19.58,13,EVgo,350,CHAdeMO,2012,No,3.9,4,Quarterly,False,Mumbai,1.39,False,True,False,14,False,CHAdeMO,False
+EVS00264,18.973531,72.909859,"1953 Mumbai Ave, Mumbai",AC Level 2,0.5,9:00-18:00,3.69,81,EVgo,50,CHAdeMO,2020,Yes,3.7,6,Monthly,False,Mumbai,8.17,False,True,False,6,True,CHAdeMO,False
+EVS00270,18.917156,72.936819,"3111 Mumbai Ave, Mumbai",DC Fast Charger,0.27,9:00-18:00,13.77,20,Ionity,150,CCS,2018,No,4.0,1,Monthly,False,Mumbai,14.87,False,False,False,8,False,CCS,False
+EVS00278,18.944316,72.890218,"3276 Mumbai Ave, Mumbai",DC Fast Charger,0.37,24/7,3.84,98,EVgo,150,Tesla,2020,No,3.2,2,Quarterly,False,Mumbai,11.41,False,False,False,6,False,Tesla,False
+EVS00297,19.059683,72.86582,"4198 Mumbai Ave, Mumbai",DC Fast Charger,0.23,6:00-22:00,1.82,75,ChargePoint,350,Tesla,2015,No,4.6,9,Quarterly,False,Mumbai,3.94,False,False,False,11,False,Tesla,False
+EVS00302,18.916293,72.972163,"5315 Mumbai Ave, Mumbai",DC Fast Charger,0.24,9:00-18:00,11.64,71,Tesla,350,CCS,2011,Yes,4.0,6,Annually,False,Mumbai,16.31,False,False,False,15,True,CCS,False
+EVS00310,19.145423,72.8684,"2076 Mumbai Ave, Mumbai",AC Level 2,0.41,6:00-22:00,13.72,10,EVgo,350,"CCS, CHAdeMO",2022,Yes,3.0,7,Quarterly,False,Mumbai,11.51,False,True,False,4,True,"CCS, CHAdeMO",False
+EVS00315,18.916562,72.922015,"4936 Mumbai Ave, Mumbai",AC Level 2,0.19,6:00-22:00,10.08,36,Ionity,50,"CCS, Type 2",2015,Yes,3.3,3,Annually,False,Mumbai,14.62,False,True,False,11,True,"CCS, Type 2",False
+EVS00317,18.942605,72.947577,"672 Mumbai Ave, Mumbai",AC Level 1,0.15,24/7,8.07,78,Ionity,350,Type 2,2011,No,4.2,6,Monthly,False,Mumbai,12.56,False,True,False,15,False,Type 2,False
+EVS00348,19.172802,72.81555,"6963 Mumbai Ave, Mumbai",AC Level 2,0.32,9:00-18:00,2.29,67,Ionity,50,"CHAdeMO, Tesla",2020,No,3.4,2,Quarterly,False,Mumbai,16.65,False,True,False,6,False,"CHAdeMO, Tesla",False
+EVS00359,18.923704,72.892975,"4207 Mumbai Ave, Mumbai",DC Fast Charger,0.26,6:00-22:00,13.7,13,Tesla,22,"CCS, Type 2",2023,No,4.1,5,Monthly,False,Mumbai,13.67,False,False,True,3,False,"CCS, Type 2",False
+EVS00376,19.187425,72.935019,"8208 Mumbai Ave, Mumbai",AC Level 2,0.21,24/7,11.69,50,Tesla,350,"Type 2, CCS",2010,Yes,4.7,4,Monthly,False,Mumbai,16.09,False,True,False,16,True,"Type 2, CCS",False
+EVS00417,19.11693,72.939987,"1639 Mumbai Ave, Mumbai",AC Level 1,0.15,9:00-18:00,16.63,25,Tesla,50,Type 2,2018,No,4.2,5,Annually,False,Mumbai,8.86,False,True,False,8,False,Type 2,False
+EVS00420,19.179554,72.994301,"9452 Mumbai Ave, Mumbai",DC Fast Charger,0.33,24/7,2.38,49,ChargePoint,350,Tesla,2023,No,4.9,8,Annually,False,Mumbai,17.78,False,False,False,3,False,Tesla,False
+EVS00430,19.153022,72.985471,"5465 Mumbai Ave, Mumbai",DC Fast Charger,0.44,24/7,19.84,88,EVgo,350,CHAdeMO,2018,No,4.5,5,Monthly,False,Mumbai,14.83,False,False,False,8,False,CHAdeMO,False
+EVS00436,19.189134,72.90021,"9195 Mumbai Ave, Mumbai",AC Level 2,0.37,6:00-22:00,9.64,66,Tesla,22,CHAdeMO,2015,No,5.0,1,Annually,False,Mumbai,15.87,False,False,False,11,False,CHAdeMO,False
+EVS00453,19.182179,72.842205,"862 Mumbai Ave, Mumbai",AC Level 1,0.47,9:00-18:00,1.24,14,Ionity,22,"CCS, Tesla",2022,Yes,3.5,10,Monthly,False,Mumbai,16.29,False,False,False,4,True,"CCS, Tesla",False
+EVS00468,19.153105,72.938527,"4353 Mumbai Ave, Mumbai",DC Fast Charger,0.5,24/7,10.6,60,Tesla,350,"Type 2, Tesla",2018,No,3.8,5,Monthly,False,Mumbai,12.51,False,False,False,8,False,"Type 2, Tesla",False
+EVS00483,19.129722,72.906359,"2581 Mumbai Ave, Mumbai",AC Level 1,0.43,24/7,0.9,29,Greenlots,350,Tesla,2014,Yes,3.5,2,Monthly,False,Mumbai,9.28,False,True,False,12,True,Tesla,False
+EVS00495,18.907316,72.983951,"8262 Mumbai Ave, Mumbai",AC Level 2,0.29,6:00-22:00,8.11,94,Ionity,22,CHAdeMO,2020,No,3.1,10,Annually,False,Mumbai,17.78,False,False,False,6,False,CHAdeMO,False
+EVS00513,18.936206,72.952021,"1098 Mumbai Ave, Mumbai",AC Level 2,0.46,24/7,16.82,44,EVgo,150,Tesla,2021,Yes,4.8,4,Monthly,False,Mumbai,13.4,False,True,False,5,True,Tesla,False
+EVS00523,18.996604,72.891826,"9412 Mumbai Ave, Mumbai",AC Level 1,0.44,9:00-18:00,17.65,11,EVgo,150,"Type 2, Tesla",2012,Yes,3.4,8,Quarterly,False,Mumbai,5.62,False,True,False,14,True,"Type 2, Tesla",False
+EVS00590,18.964042,72.824032,"1598 Mumbai Ave, Mumbai",AC Level 1,0.46,9:00-18:00,9.43,89,EVgo,22,Type 2,2010,No,3.8,6,Annually,False,Mumbai,12.2,False,False,False,16,False,Type 2,False
+EVS00613,19.173418,72.828069,"3090 Mumbai Ave, Mumbai",DC Fast Charger,0.42,9:00-18:00,3.59,29,Tesla,50,"CHAdeMO, Type 2",2010,No,3.2,2,Quarterly,False,Mumbai,16.04,False,False,False,16,False,"CHAdeMO, Type 2",False
+EVS00620,19.007854,72.966796,"7832 Mumbai Ave, Mumbai",AC Level 1,0.31,6:00-22:00,4.59,61,Tesla,150,Type 2,2017,Yes,3.8,10,Quarterly,False,Mumbai,8.18,False,True,False,9,True,Type 2,False
+EVS00638,18.921718,72.952446,"1277 Mumbai Ave, Mumbai",AC Level 2,0.13,24/7,2.73,12,Tesla,22,CCS,2015,Yes,3.9,4,Annually,False,Mumbai,14.9,False,False,False,11,True,CCS,False
+EVS00644,18.987631,72.819973,"5095 Mumbai Ave, Mumbai",AC Level 2,0.38,24/7,13.22,70,Tesla,50,Type 2,2017,Yes,3.8,8,Quarterly,False,Mumbai,10.7,False,True,False,9,True,Type 2,False
+EVS00647,18.933256,72.988239,"2728 Mumbai Ave, Mumbai",AC Level 2,0.44,24/7,0.99,98,Greenlots,50,CHAdeMO,2010,Yes,4.1,7,Quarterly,False,Mumbai,15.6,False,True,False,16,True,CHAdeMO,False
+EVS00666,18.90395,72.813134,"3856 Mumbai Ave, Mumbai",DC Fast Charger,0.14,24/7,16.46,13,Ionity,150,"Tesla, Type 2",2023,No,3.7,1,Quarterly,False,Mumbai,18.32,False,False,False,3,False,"Tesla, Type 2",False
+EVS00668,18.983008,72.964256,"8121 Mumbai Ave, Mumbai",AC Level 2,0.22,6:00-22:00,10.97,49,ChargePoint,50,Tesla,2019,Yes,3.1,7,Monthly,False,Mumbai,9.72,False,True,False,7,True,Tesla,False
+EVS00689,19.026976,72.995423,"9843 Mumbai Ave, Mumbai",AC Level 2,0.19,6:00-22:00,3.53,94,Greenlots,350,Tesla,2011,Yes,4.8,8,Monthly,False,Mumbai,10.2,False,True,False,15,True,Tesla,False
+EVS00700,18.904943,72.910045,"223 Mumbai Ave, Mumbai",DC Fast Charger,0.25,24/7,12.11,54,EVgo,50,"CHAdeMO, CCS",2018,No,3.6,7,Quarterly,False,Mumbai,15.76,False,False,False,8,False,"CHAdeMO, CCS",False
+EVS00739,19.106153,72.906536,"6946 Mumbai Ave, Mumbai",AC Level 1,0.29,6:00-22:00,8.09,89,Greenlots,22,"CCS, Tesla",2021,Yes,3.5,5,Quarterly,False,Mumbai,6.67,False,False,False,5,True,"CCS, Tesla",False
+EVS00759,19.133879,72.994423,"5646 Mumbai Ave, Mumbai",DC Fast Charger,0.37,6:00-22:00,10.19,19,ChargePoint,350,Tesla,2016,Yes,3.9,8,Monthly,False,Mumbai,13.85,False,False,False,10,True,Tesla,False
+EVS00776,19.177961,72.817281,"9918 Mumbai Ave, Mumbai",AC Level 2,0.24,24/7,13.82,19,ChargePoint,150,CHAdeMO,2019,Yes,4.0,8,Quarterly,False,Mumbai,17.04,False,True,False,7,True,CHAdeMO,False
+EVS00790,19.07913,72.801443,"9063 Mumbai Ave, Mumbai",DC Fast Charger,0.15,9:00-18:00,7.66,84,ChargePoint,350,"Tesla, CHAdeMO",2023,No,4.5,10,Quarterly,False,Mumbai,11.04,False,False,False,3,False,"Tesla, CHAdeMO",False
+EVS00812,19.126456,72.811452,"5328 Mumbai Ave, Mumbai",DC Fast Charger,0.11,6:00-22:00,19.47,68,EVgo,350,"CCS, Tesla",2013,Yes,4.8,2,Monthly,False,Mumbai,12.92,False,False,False,13,True,"CCS, Tesla",False
+EVS00816,18.914199,72.973568,"8860 Mumbai Ave, Mumbai",AC Level 2,0.34,6:00-22:00,16.0,94,EVgo,150,CCS,2012,No,4.2,7,Annually,False,Mumbai,16.59,False,True,False,14,False,CCS,False
+EVS00829,19.14846,72.945366,"2958 Mumbai Ave, Mumbai",AC Level 2,0.31,24/7,15.84,100,ChargePoint,50,Tesla,2022,Yes,3.3,4,Quarterly,False,Mumbai,12.28,False,True,False,4,True,Tesla,False
+EVS00834,19.19279,72.806193,"4630 Mumbai Ave, Mumbai",AC Level 1,0.48,9:00-18:00,11.49,10,Tesla,350,"CCS, Type 2",2019,Yes,3.6,2,Monthly,False,Mumbai,19.06,False,True,False,7,True,"CCS, Type 2",False
+EVS00849,19.073344,72.828168,"6042 Mumbai Ave, Mumbai",DC Fast Charger,0.41,24/7,6.18,78,ChargePoint,150,"CHAdeMO, Type 2",2012,No,4.6,1,Monthly,False,Mumbai,8.18,False,False,False,14,False,"CHAdeMO, Type 2",False
+EVS00856,19.154062,72.906783,"1469 Mumbai Ave, Mumbai",AC Level 2,0.32,9:00-18:00,4.34,84,Ionity,150,"Type 2, CHAdeMO",2019,No,4.3,8,Annually,False,Mumbai,11.99,False,True,False,7,False,"Type 2, CHAdeMO",False
+EVS00870,18.963157,72.943642,"4370 Mumbai Ave, Mumbai",DC Fast Charger,0.34,24/7,9.85,33,Tesla,350,CHAdeMO,2015,No,3.2,7,Annually,False,Mumbai,10.31,False,False,False,11,False,CHAdeMO,False
+EVS00884,19.15366,72.987934,"8387 Mumbai Ave, Mumbai",AC Level 2,0.37,24/7,1.38,13,EVgo,350,"CHAdeMO, Type 2",2021,No,4.6,5,Annually,False,Mumbai,15.05,False,True,False,5,False,"CHAdeMO, Type 2",False
+EVS00900,19.133029,72.907399,"1556 Mumbai Ave, Mumbai",AC Level 1,0.38,9:00-18:00,0.67,62,ChargePoint,22,CCS,2022,Yes,3.9,3,Monthly,False,Mumbai,9.66,False,False,False,4,True,CCS,False
+EVS00926,19.139026,72.906236,"5363 Mumbai Ave, Mumbai",AC Level 2,0.16,9:00-18:00,11.98,68,EVgo,350,"Type 2, CHAdeMO",2016,Yes,4.1,10,Monthly,False,Mumbai,10.31,False,True,False,10,True,"Type 2, CHAdeMO",False
+EVS00933,19.092923,72.917398,"7276 Mumbai Ave, Mumbai",AC Level 1,0.5,24/7,10.41,30,Tesla,22,Type 2,2017,No,3.9,10,Quarterly,False,Mumbai,5.46,False,False,False,9,False,Type 2,False
+EVS01016,19.169744,72.800732,"2582 Mumbai Ave, Mumbai",AC Level 1,0.42,9:00-18:00,6.86,61,ChargePoint,22,"Tesla, CCS",2012,Yes,4.9,3,Monthly,False,Mumbai,17.26,False,False,False,14,True,"Tesla, CCS",False
+EVS01035,19.183707,72.815129,"1662 Mumbai Ave, Mumbai",DC Fast Charger,0.44,24/7,7.14,41,Ionity,50,Type 2,2011,No,4.6,8,Annually,False,Mumbai,17.71,False,False,False,15,False,Type 2,False
+EVS01037,19.130021,72.820006,"5807 Mumbai Ave, Mumbai",AC Level 1,0.17,6:00-22:00,8.18,74,ChargePoint,22,CCS,2017,No,4.2,6,Quarterly,False,Mumbai,12.57,False,False,False,9,False,CCS,False
+EVS01063,18.950544,72.989707,"2671 Mumbai Ave, Mumbai",AC Level 1,0.42,6:00-22:00,4.41,14,EVgo,150,"CHAdeMO, Type 2",2015,Yes,4.3,7,Annually,False,Mumbai,14.19,False,True,False,11,True,"CHAdeMO, Type 2",False
+EVS01064,18.937889,72.982045,"946 Mumbai Ave, Mumbai",AC Level 1,0.24,6:00-22:00,13.81,11,Ionity,150,"Tesla, Type 2",2020,Yes,4.2,3,Quarterly,False,Mumbai,14.8,False,True,False,6,True,"Tesla, Type 2",False
+EVS01084,19.059246,72.925355,"30 Mumbai Ave, Mumbai",DC Fast Charger,0.23,9:00-18:00,16.54,59,EVgo,150,CCS,2022,No,3.1,5,Quarterly,False,Mumbai,2.97,False,False,False,4,False,CCS,False
+EVS01088,19.009129,72.919169,"9216 Mumbai Ave, Mumbai",DC Fast Charger,0.38,6:00-22:00,18.77,69,ChargePoint,150,Type 2,2020,No,4.6,5,Quarterly,False,Mumbai,4.59,False,False,False,6,False,Type 2,False
+EVS01102,19.082476,72.934374,"9099 Mumbai Ave, Mumbai",DC Fast Charger,0.16,6:00-22:00,6.13,70,EVgo,350,Tesla,2018,Yes,4.8,7,Annually,False,Mumbai,5.35,False,False,False,8,True,Tesla,False
+EVS01105,19.150635,72.952049,"5707 Mumbai Ave, Mumbai",DC Fast Charger,0.25,24/7,14.46,62,Greenlots,22,"Tesla, CCS",2011,Yes,4.3,2,Quarterly,False,Mumbai,12.79,False,False,True,15,True,"Tesla, CCS",False
+EVS01110,18.948073,72.920725,"6145 Mumbai Ave, Mumbai",AC Level 2,0.29,9:00-18:00,6.49,91,Ionity,150,"CCS, CHAdeMO",2015,Yes,3.6,8,Monthly,False,Mumbai,11.14,False,True,False,11,True,"CCS, CHAdeMO",False
+EVS01135,18.951821,72.831931,"2569 Mumbai Ave, Mumbai",AC Level 1,0.1,9:00-18:00,3.1,31,Tesla,22,"CHAdeMO, CCS",2022,No,5.0,2,Quarterly,False,Mumbai,12.76,False,False,False,4,False,"CHAdeMO, CCS",False
+EVS01137,18.932378,72.887181,"5572 Mumbai Ave, Mumbai",AC Level 1,0.2,24/7,1.48,51,ChargePoint,150,Tesla,2016,No,4.8,10,Quarterly,False,Mumbai,12.76,False,True,False,10,False,Tesla,False
+EVS01187,19.061513,72.976423,"1865 Mumbai Ave, Mumbai",DC Fast Charger,0.21,9:00-18:00,12.91,36,Ionity,22,"Type 2, Tesla",2013,Yes,4.7,2,Annually,False,Mumbai,8.14,False,False,True,13,True,"Type 2, Tesla",False
+EVS01196,19.153957,72.983214,"3966 Mumbai Ave, Mumbai",AC Level 1,0.49,6:00-22:00,14.69,50,Ionity,22,Tesla,2020,No,4.5,9,Annually,False,Mumbai,14.78,False,False,False,6,False,Tesla,False
+EVS01204,19.081626,72.912146,"2451 Mumbai Ave, Mumbai",AC Level 2,0.42,24/7,1.52,35,Ionity,50,CCS,2012,No,3.9,5,Quarterly,False,Mumbai,4.1,False,True,False,14,False,CCS,False
+EVS01213,18.994451,72.996364,"111 Mumbai Ave, Mumbai",DC Fast Charger,0.19,9:00-18:00,2.91,44,Ionity,22,"Type 2, CHAdeMO",2012,Yes,3.9,1,Annually,False,Mumbai,11.61,False,False,True,14,True,"Type 2, CHAdeMO",False
+EVS01230,19.02126,72.927363,"3094 Mumbai Ave, Mumbai",DC Fast Charger,0.32,24/7,13.47,83,ChargePoint,350,"CCS, Type 2",2021,No,4.2,1,Quarterly,False,Mumbai,3.97,False,False,False,5,False,"CCS, Type 2",False
+EVS01269,18.938384,72.816944,"8521 Mumbai Ave, Mumbai",AC Level 1,0.36,9:00-18:00,3.8,70,Greenlots,150,Tesla,2020,No,4.8,4,Annually,False,Mumbai,14.89,False,True,False,6,False,Tesla,False
+EVS01273,19.125079,72.806143,"400 Mumbai Ave, Mumbai",DC Fast Charger,0.29,9:00-18:00,14.7,73,Greenlots,50,"CHAdeMO, Type 2",2020,Yes,3.3,1,Monthly,False,Mumbai,13.23,False,False,False,6,True,"CHAdeMO, Type 2",False
+EVS01288,18.950461,72.896087,"9750 Mumbai Ave, Mumbai",AC Level 1,0.48,6:00-22:00,19.86,47,EVgo,50,Type 2,2017,Yes,4.3,3,Monthly,False,Mumbai,10.68,False,True,False,9,True,Type 2,False
+EVS01298,19.061128,72.954099,"4251 Mumbai Ave, Mumbai",DC Fast Charger,0.4,24/7,2.22,100,EVgo,50,CCS,2014,Yes,3.4,1,Quarterly,False,Mumbai,5.86,False,False,False,12,True,CCS,False
+EVS01299,19.172069,72.942586,"852 Mumbai Ave, Mumbai",DC Fast Charger,0.17,24/7,4.1,26,EVgo,50,"CHAdeMO, Tesla",2012,Yes,3.9,7,Quarterly,False,Mumbai,14.65,False,False,False,14,True,"CHAdeMO, Tesla",False
+EVS01306,18.917158,72.878655,"1268 Mumbai Ave, Mumbai",AC Level 1,0.11,24/7,4.25,90,Ionity,350,CCS,2017,Yes,4.5,7,Quarterly,False,Mumbai,14.56,False,True,False,9,True,CCS,False
+EVS01313,19.114804,72.886589,"5483 Mumbai Ave, Mumbai",DC Fast Charger,0.43,24/7,6.15,61,EVgo,22,Tesla,2023,Yes,4.4,5,Quarterly,False,Mumbai,7.74,False,False,True,3,True,Tesla,False
+EVS01346,19.046437,72.870101,"6321 Mumbai Ave, Mumbai",AC Level 1,0.16,24/7,0.65,48,Ionity,150,CCS,2010,No,4.0,8,Quarterly,False,Mumbai,3.2,False,True,False,16,False,CCS,False
+EVS01358,18.953044,72.943586,"5005 Mumbai Ave, Mumbai",AC Level 2,0.38,6:00-22:00,7.92,61,ChargePoint,350,"Tesla, Type 2",2017,No,3.4,9,Quarterly,False,Mumbai,11.33,False,True,False,9,False,"Tesla, Type 2",False
+EVS01389,19.062232,72.901625,"118 Mumbai Ave, Mumbai",DC Fast Charger,0.25,6:00-22:00,9.04,40,Tesla,22,"Tesla, CHAdeMO",2016,Yes,4.7,1,Quarterly,False,Mumbai,1.76,False,False,True,10,True,"Tesla, CHAdeMO",False
+EVS01390,18.935566,72.906035,"9724 Mumbai Ave, Mumbai",DC Fast Charger,0.47,24/7,0.89,76,Greenlots,150,Type 2,2021,Yes,3.4,10,Quarterly,False,Mumbai,12.34,False,False,False,5,True,Type 2,False
+EVS01417,18.947638,72.95107,"7935 Mumbai Ave, Mumbai",AC Level 2,0.4,24/7,15.56,22,ChargePoint,350,"Type 2, CHAdeMO",2014,No,4.4,1,Quarterly,False,Mumbai,12.2,False,True,False,12,False,"Type 2, CHAdeMO",False
+EVS01418,18.906414,72.830969,"4528 Mumbai Ave, Mumbai",DC Fast Charger,0.29,9:00-18:00,15.45,96,Ionity,50,Type 2,2011,Yes,3.5,7,Quarterly,False,Mumbai,17.21,False,False,False,15,True,Type 2,False
+EVS01424,19.016195,72.852009,"2492 Mumbai Ave, Mumbai",AC Level 1,0.2,9:00-18:00,4.75,13,Ionity,22,CHAdeMO,2018,No,3.1,4,Annually,False,Mumbai,6.11,False,False,False,8,False,CHAdeMO,False
+EVS01442,19.088334,72.829001,"2575 Mumbai Ave, Mumbai",DC Fast Charger,0.37,6:00-22:00,4.03,44,EVgo,350,"CCS, CHAdeMO",2020,Yes,3.4,7,Monthly,False,Mumbai,8.85,False,False,False,6,True,"CCS, CHAdeMO",False
+EVS01450,19.048991,72.857809,"6328 Mumbai Ave, Mumbai",AC Level 2,0.27,6:00-22:00,3.01,29,Tesla,350,"Tesla, CHAdeMO",2021,Yes,4.2,9,Annually,False,Mumbai,4.51,False,True,False,5,True,"Tesla, CHAdeMO",False
+EVS01463,18.99877,72.840747,"2472 Mumbai Ave, Mumbai",AC Level 1,0.48,6:00-22:00,15.78,15,Greenlots,150,Tesla,2018,No,4.4,1,Annually,False,Mumbai,8.23,False,True,False,8,False,Tesla,False
+EVS01469,19.095753,72.91061,"360 Mumbai Ave, Mumbai",DC Fast Charger,0.24,6:00-22:00,13.95,97,Tesla,22,"CCS, Type 2",2016,No,4.7,2,Monthly,False,Mumbai,5.58,False,False,True,10,False,"CCS, Type 2",False
+EVS01528,18.924582,72.997887,"5633 Mumbai Ave, Mumbai",AC Level 2,0.23,6:00-22:00,7.63,95,Greenlots,50,CHAdeMO,2017,No,3.5,9,Quarterly,False,Mumbai,16.98,False,True,False,9,False,CHAdeMO,False
+EVS01530,18.964283,72.805565,"4332 Mumbai Ave, Mumbai",AC Level 2,0.29,24/7,17.45,58,Tesla,50,"Type 2, CCS",2013,Yes,4.5,2,Annually,False,Mumbai,13.54,False,True,False,13,True,"Type 2, CCS",False
+EVS01533,19.191937,72.8762,"7072 Mumbai Ave, Mumbai",AC Level 2,0.19,9:00-18:00,9.88,75,EVgo,50,Type 2,2023,No,3.3,2,Monthly,False,Mumbai,16.38,False,True,False,3,False,Type 2,False
+EVS01568,19.093508,72.835281,"632 Mumbai Ave, Mumbai",AC Level 1,0.41,6:00-22:00,10.25,30,Greenlots,50,Tesla,2012,No,3.3,2,Annually,False,Mumbai,8.63,False,True,False,14,False,Tesla,False
+EVS01603,18.924948,72.825282,"9660 Mumbai Ave, Mumbai",DC Fast Charger,0.3,6:00-22:00,15.77,44,EVgo,50,Tesla,2022,No,3.1,7,Monthly,False,Mumbai,15.66,False,False,False,4,False,Tesla,False
+EVS01610,19.181078,72.937822,"4393 Mumbai Ave, Mumbai",AC Level 1,0.27,9:00-18:00,3.86,53,ChargePoint,150,Tesla,2013,No,3.3,5,Annually,False,Mumbai,15.47,False,True,False,13,False,Tesla,False
+EVS01623,19.173221,72.858878,"547 Mumbai Ave, Mumbai",AC Level 1,0.38,24/7,0.53,55,Tesla,150,Type 2,2015,Yes,4.1,2,Monthly,False,Mumbai,14.76,False,True,False,11,True,Type 2,False
+EVS01627,18.991613,72.817131,"8977 Mumbai Ave, Mumbai",AC Level 1,0.42,24/7,13.54,26,Tesla,350,CHAdeMO,2014,No,4.9,5,Monthly,False,Mumbai,10.68,False,True,False,12,False,CHAdeMO,False
+EVS01645,19.163596,72.910786,"8233 Mumbai Ave, Mumbai",DC Fast Charger,0.22,9:00-18:00,8.93,39,Greenlots,50,Type 2,2011,Yes,4.3,4,Annually,False,Mumbai,13.07,False,False,False,15,True,Type 2,False
+EVS01646,19.065799,72.825972,"7783 Mumbai Ave, Mumbai",AC Level 2,0.23,9:00-18:00,10.62,94,EVgo,22,"CHAdeMO, Type 2",2012,Yes,4.1,8,Annually,False,Mumbai,8.13,False,False,False,14,True,"CHAdeMO, Type 2",False
+EVS01650,19.033715,72.837452,"6473 Mumbai Ave, Mumbai",DC Fast Charger,0.21,9:00-18:00,9.65,76,Tesla,150,Tesla,2011,Yes,3.1,5,Quarterly,False,Mumbai,6.79,False,False,False,15,True,Tesla,False
+EVS01664,19.030923,72.842151,"3761 Mumbai Ave, Mumbai",DC Fast Charger,0.31,24/7,12.62,84,Ionity,350,"Type 2, CHAdeMO",2013,Yes,3.8,1,Monthly,False,Mumbai,6.38,False,False,False,13,True,"Type 2, CHAdeMO",False
+EVS01674,18.952585,72.905233,"8471 Mumbai Ave, Mumbai",AC Level 1,0.3,9:00-18:00,15.64,56,EVgo,50,"CHAdeMO, Tesla",2013,Yes,4.5,7,Quarterly,False,Mumbai,10.45,False,True,False,13,True,"CHAdeMO, Tesla",False
+EVS01697,19.115795,72.981876,"2684 Mumbai Ave, Mumbai",AC Level 1,0.31,9:00-18:00,1.16,21,Tesla,150,"CHAdeMO, CCS",2021,No,3.4,2,Monthly,False,Mumbai,11.51,False,True,False,5,False,"CHAdeMO, CCS",False
+EVS01708,18.976169,72.958751,"1853 Mumbai Ave, Mumbai",AC Level 2,0.26,9:00-18:00,12.15,37,ChargePoint,150,Tesla,2018,Yes,4.4,6,Monthly,False,Mumbai,9.92,False,True,False,8,True,Tesla,False
+EVS01709,19.027291,72.881427,"2561 Mumbai Ave, Mumbai",AC Level 2,0.23,6:00-22:00,10.45,42,EVgo,22,"CHAdeMO, Tesla",2016,Yes,4.9,10,Annually,False,Mumbai,2.93,False,False,False,10,True,"CHAdeMO, Tesla",False
+EVS01714,19.189171,72.983519,"6394 Mumbai Ave, Mumbai",AC Level 1,0.19,9:00-18:00,10.43,83,Ionity,22,CHAdeMO,2019,Yes,3.3,2,Quarterly,False,Mumbai,18.11,False,False,False,7,True,CHAdeMO,False
+EVS01723,19.186502,72.966655,"742 Mumbai Ave, Mumbai",AC Level 2,0.31,24/7,0.77,64,Ionity,50,CCS,2019,No,4.3,8,Monthly,False,Mumbai,17.05,False,True,False,7,False,CCS,False
+EVS01724,19.014543,72.846304,"4316 Mumbai Ave, Mumbai",AC Level 2,0.26,6:00-22:00,8.19,36,ChargePoint,350,"Type 2, Tesla",2019,Yes,3.6,10,Annually,False,Mumbai,6.72,False,True,False,7,True,"Type 2, Tesla",False
+EVS01728,19.135727,72.99177,"9596 Mumbai Ave, Mumbai",DC Fast Charger,0.22,6:00-22:00,2.94,52,Tesla,350,Type 2,2015,No,3.5,7,Monthly,False,Mumbai,13.8,False,False,False,11,False,Type 2,False
+EVS01756,19.044419,72.841814,"1768 Mumbai Ave, Mumbai",AC Level 1,0.22,6:00-22:00,10.42,28,ChargePoint,150,Type 2,2023,Yes,3.2,7,Monthly,False,Mumbai,6.18,False,True,False,3,True,Type 2,False
+EVS01782,18.923066,72.912287,"9336 Mumbai Ave, Mumbai",AC Level 2,0.43,24/7,12.17,86,Ionity,350,Tesla,2022,Yes,3.6,3,Monthly,False,Mumbai,13.77,False,True,False,4,True,Tesla,False
+EVS01785,19.096876,72.829076,"1481 Mumbai Ave, Mumbai",AC Level 1,0.17,9:00-18:00,11.92,27,Ionity,150,"Type 2, CHAdeMO",2021,Yes,4.5,6,Quarterly,False,Mumbai,9.38,False,True,False,5,True,"Type 2, CHAdeMO",False
+EVS01804,19.184291,72.960379,"7379 Mumbai Ave, Mumbai",DC Fast Charger,0.23,9:00-18:00,4.82,39,ChargePoint,50,"Tesla, CCS",2017,No,3.5,9,Monthly,False,Mumbai,16.57,False,False,False,9,False,"Tesla, CCS",False
+EVS01806,18.987467,72.978719,"4504 Mumbai Ave, Mumbai",AC Level 2,0.24,6:00-22:00,19.95,22,Tesla,50,"CCS, Tesla",2015,No,3.4,2,Quarterly,False,Mumbai,10.51,False,True,False,11,False,"CCS, Tesla",False
+EVS01807,18.974258,72.976611,"8210 Mumbai Ave, Mumbai",DC Fast Charger,0.31,6:00-22:00,5.36,90,ChargePoint,150,"Type 2, Tesla",2023,Yes,3.3,8,Quarterly,False,Mumbai,11.33,False,False,False,3,True,"Type 2, Tesla",False
+EVS01813,18.996544,72.98844,"2210 Mumbai Ave, Mumbai",AC Level 2,0.35,24/7,13.04,90,Tesla,150,"Type 2, CHAdeMO",2012,Yes,4.0,7,Monthly,False,Mumbai,10.77,False,True,False,14,True,"Type 2, CHAdeMO",False
+EVS01837,19.112952,72.807135,"1985 Mumbai Ave, Mumbai",AC Level 1,0.36,9:00-18:00,1.6,22,Ionity,150,"CHAdeMO, CCS",2021,No,3.6,3,Annually,False,Mumbai,12.29,False,True,False,5,False,"CHAdeMO, CCS",False
+EVS01838,19.057296,72.969746,"9527 Mumbai Ave, Mumbai",AC Level 2,0.32,6:00-22:00,16.98,100,Tesla,350,"CCS, Type 2",2010,No,4.6,7,Quarterly,False,Mumbai,7.37,False,True,False,16,False,"CCS, Type 2",False
+EVS01876,19.032933,72.876521,"2151 Mumbai Ave, Mumbai",DC Fast Charger,0.43,6:00-22:00,13.2,31,Tesla,150,"Tesla, CHAdeMO",2016,No,4.5,7,Annually,False,Mumbai,2.94,False,False,False,10,False,"Tesla, CHAdeMO",False
+EVS01886,19.092648,72.887988,"6785 Mumbai Ave, Mumbai",AC Level 1,0.16,24/7,16.85,36,EVgo,50,Type 2,2023,Yes,3.2,2,Monthly,False,Mumbai,5.31,False,True,False,3,True,Type 2,False
+EVS01894,19.156718,72.986851,"6708 Mumbai Ave, Mumbai",AC Level 1,0.45,9:00-18:00,11.68,67,EVgo,22,Type 2,2021,No,3.8,1,Quarterly,False,Mumbai,15.25,False,False,False,5,False,Type 2,False
+EVS01907,18.958268,72.932208,"8176 Mumbai Ave, Mumbai",AC Level 2,0.41,24/7,19.94,15,Tesla,50,CHAdeMO,2016,No,4.9,9,Quarterly,False,Mumbai,10.35,False,True,False,10,False,CHAdeMO,False
+EVS01912,19.125694,72.917815,"9777 Mumbai Ave, Mumbai",AC Level 2,0.12,24/7,12.62,27,Greenlots,150,"Tesla, CCS",2022,Yes,4.4,1,Annually,False,Mumbai,9.0,False,True,False,4,True,"Tesla, CCS",False
+EVS01917,19.102745,72.908679,"8318 Mumbai Ave, Mumbai",AC Level 2,0.48,6:00-22:00,9.7,20,EVgo,150,"Type 2, CCS",2012,No,4.1,5,Monthly,False,Mumbai,6.32,False,True,False,14,False,"Type 2, CCS",False
+EVS01922,19.058914,72.994324,"7876 Mumbai Ave, Mumbai",AC Level 2,0.46,6:00-22:00,19.96,57,EVgo,22,"Type 2, CCS",2010,Yes,4.3,9,Monthly,False,Mumbai,9.95,False,False,False,16,True,"Type 2, CCS",False
+EVS01934,19.168384,72.826931,"3950 Mumbai Ave, Mumbai",DC Fast Charger,0.32,24/7,1.43,35,ChargePoint,150,"CCS, Type 2",2020,No,3.0,1,Quarterly,False,Mumbai,15.61,False,False,False,6,False,"CCS, Type 2",False
+EVS01942,19.071618,72.844368,"1695 Mumbai Ave, Mumbai",AC Level 2,0.48,9:00-18:00,15.44,57,ChargePoint,50,"Tesla, CCS",2010,Yes,4.3,7,Quarterly,False,Mumbai,6.54,False,True,False,16,True,"Tesla, CCS",False
+EVS01952,18.958095,72.806026,"4381 Mumbai Ave, Mumbai",DC Fast Charger,0.39,9:00-18:00,3.9,82,ChargePoint,150,"CCS, Tesla",2013,No,4.7,9,Quarterly,False,Mumbai,13.98,False,False,False,13,False,"CCS, Tesla",False
+EVS01958,19.015508,72.879277,"6032 Mumbai Ave, Mumbai",AC Level 2,0.13,24/7,7.23,51,Ionity,150,Tesla,2012,Yes,4.9,9,Monthly,False,Mumbai,4.1,False,True,False,14,True,Tesla,False
+EVS01964,18.956088,72.924838,"4289 Mumbai Ave, Mumbai",DC Fast Charger,0.29,6:00-22:00,17.65,70,Tesla,50,CHAdeMO,2010,Yes,4.3,4,Annually,False,Mumbai,10.36,False,False,False,16,True,CHAdeMO,False
+EVS02030,18.900976,72.89079,"5792 Mumbai Ave, Mumbai",AC Level 2,0.38,9:00-18:00,7.41,90,Greenlots,50,"CHAdeMO, Tesla",2014,Yes,4.9,2,Monthly,False,Mumbai,16.21,False,True,False,12,True,"CHAdeMO, Tesla",False
+EVS02075,19.043693,72.84801,"883 Mumbai Ave, Mumbai",AC Level 1,0.47,6:00-22:00,4.21,77,Ionity,50,"Tesla, Type 2",2010,No,3.3,1,Annually,False,Mumbai,5.53,False,True,False,16,False,"Tesla, Type 2",False
+EVS02085,19.154032,72.929498,"5504 Mumbai Ave, Mumbai",AC Level 1,0.37,6:00-22:00,12.73,100,Ionity,50,"Tesla, Type 2",2015,No,4.1,10,Annually,False,Mumbai,12.34,False,True,False,11,False,"Tesla, Type 2",False
+EVS02096,18.996577,72.99152,"5779 Mumbai Ave, Mumbai",DC Fast Charger,0.15,24/7,8.62,82,EVgo,50,"CCS, Type 2",2019,No,4.5,5,Quarterly,False,Mumbai,11.05,False,False,False,7,False,"CCS, Type 2",False
+EVS02107,19.075273,72.816549,"7202 Mumbai Ave, Mumbai",DC Fast Charger,0.5,9:00-18:00,0.95,66,ChargePoint,150,"Tesla, CHAdeMO",2014,No,4.3,10,Quarterly,False,Mumbai,9.4,False,False,False,12,False,"Tesla, CHAdeMO",False
+EVS02147,19.034273,72.856091,"4705 Mumbai Ave, Mumbai",AC Level 2,0.36,6:00-22:00,19.95,47,ChargePoint,350,Type 2,2018,Yes,4.6,9,Annually,False,Mumbai,4.87,False,True,False,8,True,Type 2,False
+EVS02152,19.066147,72.999507,"5705 Mumbai Ave, Mumbai",DC Fast Charger,0.15,9:00-18:00,17.03,83,Ionity,50,"Tesla, CHAdeMO",2022,Yes,3.5,7,Monthly,False,Mumbai,10.62,False,False,False,4,True,"Tesla, CHAdeMO",False
+EVS02155,19.085227,72.87726,"3217 Mumbai Ave, Mumbai",AC Level 1,0.49,9:00-18:00,17.25,81,ChargePoint,50,"Type 2, Tesla",2018,No,3.3,9,Annually,False,Mumbai,4.96,False,True,False,8,False,"Type 2, Tesla",False
+EVS02157,18.92514,72.813741,"3064 Mumbai Ave, Mumbai",AC Level 2,0.27,9:00-18:00,3.19,88,Tesla,350,"CHAdeMO, Type 2",2015,No,3.0,7,Monthly,False,Mumbai,16.29,False,True,False,11,False,"CHAdeMO, Type 2",False
+EVS02163,19.06055,72.921875,"9800 Mumbai Ave, Mumbai",DC Fast Charger,0.4,24/7,15.24,43,Ionity,350,"CHAdeMO, Tesla",2013,Yes,3.5,5,Annually,False,Mumbai,2.73,False,False,False,13,True,"CHAdeMO, Tesla",False
+EVS02165,19.015867,72.895599,"5580 Mumbai Ave, Mumbai",AC Level 2,0.33,6:00-22:00,10.67,25,Ionity,50,CCS,2012,Yes,3.6,1,Quarterly,False,Mumbai,3.44,False,True,False,14,True,CCS,False
+EVS02170,18.944468,72.879558,"2809 Mumbai Ave, Mumbai",AC Level 1,0.1,9:00-18:00,13.22,19,EVgo,22,"CCS, Type 2",2010,Yes,4.2,6,Annually,False,Mumbai,11.55,False,False,False,16,True,"CCS, Type 2",False
+EVS02186,18.926557,72.875567,"525 Mumbai Ave, Mumbai",AC Level 1,0.49,24/7,19.44,88,Ionity,22,"Type 2, Tesla",2016,No,4.8,7,Monthly,False,Mumbai,13.59,False,False,False,10,False,"Type 2, Tesla",False
+EVS02215,19.184043,72.806213,"2457 Mumbai Ave, Mumbai",AC Level 1,0.38,9:00-18:00,16.46,92,Tesla,150,CHAdeMO,2021,No,3.9,9,Monthly,False,Mumbai,18.23,False,True,False,5,False,CHAdeMO,False
+EVS02232,18.932855,72.983662,"6070 Mumbai Ave, Mumbai",AC Level 1,0.5,9:00-18:00,1.61,48,Tesla,350,Type 2,2014,No,4.7,6,Monthly,False,Mumbai,15.36,False,True,False,12,False,Type 2,False
+EVS02266,18.994635,72.959369,"3100 Mumbai Ave, Mumbai",AC Level 1,0.36,24/7,19.43,74,Greenlots,150,Tesla,2020,Yes,4.8,2,Monthly,False,Mumbai,8.45,False,True,False,6,True,Tesla,False
+EVS02287,18.987269,72.872088,"1564 Mumbai Ave, Mumbai",AC Level 2,0.21,24/7,9.56,25,Ionity,350,Tesla,2019,Yes,3.1,5,Monthly,False,Mumbai,7.23,False,True,False,7,True,Tesla,False
+EVS02307,19.082821,72.881363,"7797 Mumbai Ave, Mumbai",DC Fast Charger,0.31,6:00-22:00,1.0,36,ChargePoint,50,"Type 2, Tesla",2022,No,3.9,6,Annually,False,Mumbai,4.52,False,False,False,4,False,"Type 2, Tesla",False
+EVS02316,19.088399,72.807035,"4709 Mumbai Ave, Mumbai",AC Level 2,0.22,9:00-18:00,12.51,51,ChargePoint,50,"Tesla, CCS",2015,Yes,4.8,3,Quarterly,False,Mumbai,10.88,False,True,False,11,True,"Tesla, CCS",False
+EVS02382,19.176731,72.824159,"2495 Mumbai Ave, Mumbai",AC Level 2,0.37,6:00-22:00,16.97,96,Tesla,150,Type 2,2015,Yes,5.0,3,Monthly,False,Mumbai,16.56,False,True,False,11,True,Type 2,False
+EVS02387,19.013708,72.912187,"8243 Mumbai Ave, Mumbai",AC Level 1,0.21,9:00-18:00,1.68,46,Ionity,22,CCS,2015,No,4.3,10,Annually,False,Mumbai,3.84,False,False,False,11,False,CCS,False
+EVS02394,18.983657,72.858559,"3400 Mumbai Ave, Mumbai",AC Level 2,0.39,6:00-22:00,0.81,21,EVgo,22,Type 2,2015,No,3.2,7,Annually,False,Mumbai,8.26,False,False,False,11,False,Type 2,False
+EVS02447,19.177619,72.931034,"8707 Mumbai Ave, Mumbai",AC Level 2,0.18,24/7,11.57,56,EVgo,350,"CCS, Tesla",2018,No,3.3,5,Annually,False,Mumbai,14.93,False,True,False,8,False,"CCS, Tesla",False
+EVS02476,19.068394,72.82461,"7407 Mumbai Ave, Mumbai",AC Level 2,0.15,9:00-18:00,19.1,77,ChargePoint,50,"CHAdeMO, Tesla",2014,Yes,4.8,6,Annually,False,Mumbai,8.35,False,True,False,12,True,"CHAdeMO, Tesla",False
+EVS02537,19.050884,72.88135,"3992 Mumbai Ave, Mumbai",DC Fast Charger,0.2,6:00-22:00,15.69,17,Greenlots,22,CCS,2020,Yes,3.4,2,Monthly,False,Mumbai,2.08,False,False,True,6,True,CCS,False
+EVS02538,18.99141,72.989093,"9875 Mumbai Ave, Mumbai",AC Level 2,0.1,24/7,5.65,98,ChargePoint,22,"CHAdeMO, Type 2",2010,No,3.0,8,Annually,False,Mumbai,11.14,False,False,False,16,False,"CHAdeMO, Type 2",False
+EVS02540,19.19886,72.85683,"5805 Mumbai Ave, Mumbai",AC Level 1,0.18,24/7,18.93,31,ChargePoint,50,CCS,2019,No,3.8,5,Annually,False,Mumbai,17.56,False,True,False,7,False,CCS,False
+EVS02554,18.995188,72.899837,"8769 Mumbai Ave, Mumbai",DC Fast Charger,0.46,6:00-22:00,8.26,44,ChargePoint,22,CCS,2018,No,4.1,3,Monthly,False,Mumbai,5.7,False,False,True,8,False,CCS,False
+EVS02577,19.006405,72.962758,"3872 Mumbai Ave, Mumbai",AC Level 1,0.49,6:00-22:00,6.88,34,Tesla,50,CHAdeMO,2016,No,3.6,9,Annually,False,Mumbai,7.91,False,True,False,10,False,CHAdeMO,False
+EVS02595,18.921501,72.87407,"6636 Mumbai Ave, Mumbai",DC Fast Charger,0.11,24/7,14.93,25,ChargePoint,22,"Tesla, CCS",2022,No,3.4,2,Monthly,False,Mumbai,14.17,False,False,True,4,False,"Tesla, CCS",False
+EVS02600,19.193898,72.986721,"4656 Mumbai Ave, Mumbai",AC Level 2,0.29,9:00-18:00,8.72,72,ChargePoint,22,"Type 2, CHAdeMO",2022,Yes,3.4,7,Annually,False,Mumbai,18.73,False,False,False,4,True,"Type 2, CHAdeMO",False
+EVS02619,18.925489,72.879735,"3993 Mumbai Ave, Mumbai",AC Level 1,0.29,6:00-22:00,4.76,88,ChargePoint,150,"Type 2, Tesla",2023,No,3.1,7,Annually,False,Mumbai,13.63,False,True,False,3,False,"Type 2, Tesla",False
+EVS02620,18.948919,72.810526,"9792 Mumbai Ave, Mumbai",AC Level 1,0.26,9:00-18:00,18.02,67,EVgo,350,Tesla,2022,Yes,4.3,2,Monthly,False,Mumbai,14.4,False,True,False,4,True,Tesla,False
+EVS02625,19.145011,72.832136,"1584 Mumbai Ave, Mumbai",AC Level 1,0.38,9:00-18:00,19.01,40,Tesla,22,Type 2,2015,Yes,4.0,7,Annually,False,Mumbai,13.11,False,False,False,11,True,Type 2,False
+EVS02640,19.032405,72.985122,"1647 Mumbai Ave, Mumbai",AC Level 1,0.15,24/7,19.98,97,Tesla,50,CHAdeMO,2020,Yes,3.9,8,Annually,False,Mumbai,9.02,False,True,False,6,True,CHAdeMO,False
+EVS02683,19.111609,72.802396,"6955 Mumbai Ave, Mumbai",AC Level 2,0.24,9:00-18:00,15.92,51,ChargePoint,50,"CHAdeMO, CCS",2018,Yes,3.2,2,Quarterly,False,Mumbai,12.61,False,True,False,8,True,"CHAdeMO, CCS",False
+EVS02692,19.043711,72.833042,"8639 Mumbai Ave, Mumbai",AC Level 1,0.17,24/7,14.65,63,EVgo,22,"CCS, Tesla",2021,Yes,4.5,7,Annually,False,Mumbai,7.11,False,False,False,5,True,"CCS, Tesla",False
+EVS02706,19.060951,72.971799,"3231 Mumbai Ave, Mumbai",AC Level 2,0.49,6:00-22:00,14.17,40,Greenlots,350,"Type 2, CHAdeMO",2022,No,3.5,10,Quarterly,False,Mumbai,7.66,False,True,False,4,False,"Type 2, CHAdeMO",False
+EVS02718,19.099519,72.887058,"6241 Mumbai Ave, Mumbai",AC Level 2,0.16,6:00-22:00,5.74,98,ChargePoint,50,"CCS, Type 2",2018,No,4.3,6,Quarterly,False,Mumbai,6.07,False,True,False,8,False,"CCS, Type 2",False
+EVS02719,19.042063,72.903978,"199 Mumbai Ave, Mumbai",AC Level 1,0.21,6:00-22:00,9.02,63,Ionity,350,"Tesla, Type 2",2017,Yes,4.7,3,Quarterly,False,Mumbai,0.6,False,True,False,9,True,"Tesla, Type 2",False
+EVS02782,19.027997,72.873618,"5279 Mumbai Ave, Mumbai",AC Level 2,0.26,6:00-22:00,8.3,55,Ionity,150,Type 2,2014,No,4.5,3,Quarterly,False,Mumbai,3.5,False,True,False,12,False,Type 2,False
+EVS02794,19.000524,72.871898,"3173 Mumbai Ave, Mumbai",AC Level 2,0.39,9:00-18:00,8.92,98,Greenlots,150,"Tesla, CCS",2022,Yes,3.3,1,Monthly,False,Mumbai,5.93,False,True,False,4,True,"Tesla, CCS",False
+EVS02818,19.046258,72.846275,"36 Mumbai Ave, Mumbai",AC Level 2,0.23,6:00-22:00,11.12,52,Greenlots,150,"Type 2, CHAdeMO",2023,No,3.7,3,Annually,False,Mumbai,5.71,False,True,False,3,False,"Type 2, CHAdeMO",False
+EVS02852,19.070917,72.928405,"5218 Mumbai Ave, Mumbai",AC Level 2,0.26,9:00-18:00,18.88,59,EVgo,150,"CCS, CHAdeMO",2012,No,4.2,2,Monthly,False,Mumbai,3.99,False,True,False,14,False,"CCS, CHAdeMO",False
+EVS02883,19.100966,72.977784,"4674 Mumbai Ave, Mumbai",DC Fast Charger,0.29,24/7,19.69,54,ChargePoint,350,CHAdeMO,2016,Yes,4.5,7,Annually,False,Mumbai,10.13,False,False,False,10,True,CHAdeMO,False
+EVS02892,19.10297,72.824128,"8827 Mumbai Ave, Mumbai",DC Fast Charger,0.21,6:00-22:00,15.16,88,EVgo,150,"CHAdeMO, Tesla",2014,Yes,3.2,7,Annually,False,Mumbai,10.2,False,False,False,12,True,"CHAdeMO, Tesla",False
+EVS02902,19.155191,72.913148,"5220 Mumbai Ave, Mumbai",AC Level 1,0.24,6:00-22:00,15.52,98,Ionity,150,CHAdeMO,2011,No,4.4,7,Quarterly,False,Mumbai,12.16,False,True,False,15,False,CHAdeMO,False
+EVS02915,19.141691,72.863646,"8114 Mumbai Ave, Mumbai",DC Fast Charger,0.43,6:00-22:00,7.02,62,Greenlots,22,"Type 2, CCS",2021,No,3.9,5,Annually,False,Mumbai,11.28,False,False,True,5,False,"Type 2, CCS",False
+EVS02917,19.086784,72.986044,"1645 Mumbai Ave, Mumbai",AC Level 2,0.2,24/7,12.98,48,Ionity,350,"CHAdeMO, Type 2",2017,No,4.7,3,Quarterly,False,Mumbai,10.04,False,True,False,9,False,"CHAdeMO, Type 2",False
+EVS02959,18.992162,72.88508,"7876 Mumbai Ave, Mumbai",AC Level 1,0.43,6:00-22:00,16.4,65,Greenlots,350,Type 2,2023,Yes,4.9,2,Monthly,False,Mumbai,6.25,False,True,False,3,True,Type 2,False
+EVS02964,18.973282,72.9795,"4952 Mumbai Ave, Mumbai",AC Level 1,0.16,24/7,6.44,66,Ionity,150,"CHAdeMO, Tesla",2022,Yes,4.5,2,Monthly,False,Mumbai,11.62,False,True,False,4,True,"CHAdeMO, Tesla",False
+EVS02965,19.106665,72.807521,"8868 Mumbai Ave, Mumbai",AC Level 2,0.19,6:00-22:00,6.49,94,Greenlots,350,"Tesla, CHAdeMO",2023,Yes,4.7,7,Annually,False,Mumbai,11.85,False,True,False,3,True,"Tesla, CHAdeMO",False
+EVS02979,18.924656,72.902265,"4677 Mumbai Ave, Mumbai",AC Level 2,0.47,24/7,13.65,98,Tesla,50,"CCS, Tesla",2016,Yes,4.5,4,Quarterly,False,Mumbai,13.54,False,True,False,10,True,"CCS, Tesla",False
+EVS02989,19.192181,72.924082,"1224 Mumbai Ave, Mumbai",AC Level 2,0.4,9:00-18:00,7.74,52,Tesla,22,"CHAdeMO, CCS",2013,No,4.1,5,Annually,False,Mumbai,16.39,False,False,False,13,False,"CHAdeMO, CCS",False
+EVS03013,18.907259,72.956628,"1783 Mumbai Ave, Mumbai",AC Level 2,0.41,9:00-18:00,2.34,89,Ionity,50,CHAdeMO,2023,Yes,3.5,8,Quarterly,False,Mumbai,16.56,False,True,False,3,True,CHAdeMO,False
+EVS03024,19.092205,72.806552,"7874 Mumbai Ave, Mumbai",AC Level 2,0.48,9:00-18:00,10.27,43,ChargePoint,22,"Type 2, CHAdeMO",2012,Yes,4.5,9,Monthly,False,Mumbai,11.12,False,False,False,14,True,"Type 2, CHAdeMO",False
+EVS03059,19.072472,72.876445,"5753 Mumbai Ave, Mumbai",DC Fast Charger,0.36,6:00-22:00,5.23,15,Tesla,50,Tesla,2017,No,4.4,7,Annually,False,Mumbai,3.85,False,False,False,9,False,Tesla,False
+EVS03069,18.937571,72.924802,"2113 Mumbai Ave, Mumbai",DC Fast Charger,0.23,6:00-22:00,14.39,35,Ionity,22,"Tesla, CHAdeMO",2023,No,3.8,9,Quarterly,False,Mumbai,12.37,False,False,True,3,False,"Tesla, CHAdeMO",False
+EVS03075,18.993229,72.987962,"2876 Mumbai Ave, Mumbai",AC Level 2,0.16,6:00-22:00,14.57,57,EVgo,50,"Type 2, CCS",2019,Yes,4.8,6,Annually,False,Mumbai,10.93,False,True,False,7,True,"Type 2, CCS",False
+EVS03089,19.021714,72.908762,"7677 Mumbai Ave, Mumbai",DC Fast Charger,0.34,9:00-18:00,7.08,74,Tesla,22,"Type 2, Tesla",2021,No,4.7,3,Annually,False,Mumbai,2.88,False,False,True,5,False,"Type 2, Tesla",False
+EVS03098,19.080206,72.842908,"3348 Mumbai Ave, Mumbai",AC Level 2,0.45,9:00-18:00,7.81,61,Tesla,350,"CHAdeMO, Type 2",2017,No,3.2,9,Monthly,False,Mumbai,7.13,False,True,False,9,False,"CHAdeMO, Type 2",False
+EVS03107,19.142981,72.887283,"3633 Mumbai Ave, Mumbai",AC Level 1,0.5,9:00-18:00,3.08,91,Greenlots,22,"CCS, Tesla",2019,Yes,3.2,3,Quarterly,False,Mumbai,10.83,False,False,False,7,True,"CCS, Tesla",False
+EVS03116,19.147316,72.868608,"7837 Mumbai Ave, Mumbai",AC Level 1,0.43,9:00-18:00,5.28,15,Ionity,50,"CCS, Tesla",2018,No,4.3,7,Monthly,False,Mumbai,11.71,False,True,False,8,False,"CCS, Tesla",False
+EVS03127,18.927312,72.810445,"6533 Mumbai Ave, Mumbai",AC Level 1,0.3,9:00-18:00,18.22,50,Greenlots,22,"Type 2, CHAdeMO",2014,No,3.3,1,Monthly,False,Mumbai,16.29,False,False,False,12,False,"Type 2, CHAdeMO",False
+EVS03139,18.935914,72.808763,"3795 Mumbai Ave, Mumbai",DC Fast Charger,0.3,24/7,16.95,39,Ionity,50,Tesla,2010,Yes,3.2,3,Quarterly,False,Mumbai,15.63,False,False,False,16,True,Tesla,False
+EVS03165,19.120254,72.962312,"6569 Mumbai Ave, Mumbai",AC Level 1,0.48,6:00-22:00,7.0,65,ChargePoint,150,"Tesla, CCS",2012,No,3.0,6,Monthly,False,Mumbai,10.46,False,True,False,14,False,"Tesla, CCS",False
+EVS03174,19.092783,72.957799,"1933 Mumbai Ave, Mumbai",DC Fast Charger,0.33,24/7,19.61,91,Ionity,22,"Type 2, CHAdeMO",2010,No,4.9,5,Quarterly,False,Mumbai,7.92,False,False,True,16,False,"Type 2, CHAdeMO",False
+EVS03180,19.169105,72.843351,"4637 Mumbai Ave, Mumbai",DC Fast Charger,0.45,9:00-18:00,10.5,12,ChargePoint,350,"CCS, Type 2",2010,No,3.1,2,Quarterly,False,Mumbai,14.91,False,False,False,16,False,"CCS, Type 2",False
+EVS03202,19.069509,72.809429,"9394 Mumbai Ave, Mumbai",DC Fast Charger,0.4,24/7,10.25,72,Ionity,150,"CCS, Tesla",2011,Yes,4.6,2,Annually,False,Mumbai,9.92,False,False,False,15,True,"CCS, Tesla",False
+EVS03222,19.150826,72.838779,"4116 Mumbai Ave, Mumbai",AC Level 2,0.39,6:00-22:00,3.87,76,ChargePoint,350,"Tesla, CCS",2010,Yes,4.2,10,Quarterly,False,Mumbai,13.3,False,True,False,16,True,"Tesla, CCS",False
+EVS03227,19.118172,72.888302,"6742 Mumbai Ave, Mumbai",AC Level 1,0.35,24/7,16.53,71,Tesla,150,"Type 2, CHAdeMO",2016,Yes,5.0,7,Annually,False,Mumbai,8.08,False,True,False,10,True,"Type 2, CHAdeMO",False
+EVS03230,19.013629,72.883028,"8903 Mumbai Ave, Mumbai",AC Level 2,0.11,6:00-22:00,2.45,82,EVgo,22,"CCS, Type 2",2014,No,4.4,7,Quarterly,False,Mumbai,4.09,False,False,False,12,False,"CCS, Type 2",False
+EVS03266,19.145943,72.813608,"7389 Mumbai Ave, Mumbai",AC Level 1,0.2,6:00-22:00,19.85,31,Ionity,150,Tesla,2017,No,4.0,9,Quarterly,False,Mumbai,14.35,False,True,False,9,False,Tesla,False
+EVS03272,18.90665,72.848133,"8756 Mumbai Ave, Mumbai",DC Fast Charger,0.15,6:00-22:00,6.5,87,ChargePoint,50,"CHAdeMO, Tesla",2011,No,4.4,6,Monthly,False,Mumbai,16.49,False,False,False,15,False,"CHAdeMO, Tesla",False
+EVS03278,18.987396,72.980146,"6850 Mumbai Ave, Mumbai",AC Level 2,0.13,24/7,17.79,72,Ionity,50,Tesla,2015,Yes,3.5,2,Monthly,False,Mumbai,10.63,False,True,False,11,True,Tesla,False
+EVS03298,19.095467,72.908947,"1034 Mumbai Ave, Mumbai",AC Level 2,0.2,9:00-18:00,14.54,44,Greenlots,50,"CCS, Tesla",2019,Yes,4.4,10,Annually,False,Mumbai,5.52,False,True,False,7,True,"CCS, Tesla",False
+EVS03318,18.91426,72.926162,"6736 Mumbai Ave, Mumbai",AC Level 2,0.38,9:00-18:00,2.71,36,EVgo,22,"CHAdeMO, Type 2",2019,Yes,3.9,5,Annually,False,Mumbai,14.94,False,False,False,7,True,"CHAdeMO, Type 2",False
+EVS03320,19.168316,72.952902,"7881 Mumbai Ave, Mumbai",AC Level 2,0.31,24/7,2.8,84,Greenlots,350,CHAdeMO,2019,No,3.9,9,Monthly,False,Mumbai,14.62,False,True,False,7,False,CHAdeMO,False
+EVS03322,19.17871,72.995067,"9037 Mumbai Ave, Mumbai",AC Level 1,0.5,9:00-18:00,18.59,12,EVgo,350,Type 2,2017,Yes,4.8,5,Annually,False,Mumbai,17.74,False,True,False,9,True,Type 2,False
+EVS03343,19.113804,72.985527,"9996 Mumbai Ave, Mumbai",AC Level 1,0.49,6:00-22:00,19.8,11,Ionity,350,Tesla,2020,Yes,3.4,4,Monthly,False,Mumbai,11.65,False,True,False,6,True,Tesla,False
+EVS03374,18.973768,72.969499,"4162 Mumbai Ave, Mumbai",AC Level 1,0.47,6:00-22:00,18.73,45,Greenlots,50,CHAdeMO,2020,Yes,4.1,8,Monthly,False,Mumbai,10.85,False,True,False,6,True,CHAdeMO,False
+EVS03404,18.92915,72.873429,"8353 Mumbai Ave, Mumbai",AC Level 1,0.24,9:00-18:00,3.0,29,Greenlots,150,CCS,2017,No,4.9,5,Annually,False,Mumbai,13.35,False,True,False,9,False,CCS,False
+EVS03410,19.186625,72.848613,"8479 Mumbai Ave, Mumbai",AC Level 1,0.1,6:00-22:00,5.54,67,ChargePoint,350,"Type 2, Tesla",2012,Yes,4.2,9,Quarterly,False,Mumbai,16.52,False,True,False,14,True,"Type 2, Tesla",False
+EVS03416,19.036134,72.967982,"931 Mumbai Ave, Mumbai",DC Fast Charger,0.18,9:00-18:00,7.81,88,Greenlots,50,Tesla,2010,Yes,3.5,1,Annually,False,Mumbai,7.18,False,False,False,16,True,Tesla,False
+EVS03460,19.130459,72.94828,"3701 Mumbai Ave, Mumbai",AC Level 1,0.16,9:00-18:00,5.81,23,Tesla,22,"Tesla, CCS",2021,Yes,4.6,2,Monthly,False,Mumbai,10.6,False,False,False,5,True,"Tesla, CCS",False
+EVS03474,19.02116,72.93138,"2342 Mumbai Ave, Mumbai",DC Fast Charger,0.1,24/7,12.24,92,Greenlots,150,"CHAdeMO, Type 2",2014,No,4.4,6,Monthly,False,Mumbai,4.29,False,False,False,12,False,"CHAdeMO, Type 2",False
+EVS03505,18.977503,72.880835,"4318 Mumbai Ave, Mumbai",AC Level 1,0.1,24/7,9.26,30,Ionity,350,Tesla,2020,No,4.3,7,Annually,False,Mumbai,7.94,False,True,False,6,False,Tesla,False
+EVS03515,19.142204,72.981566,"9674 Mumbai Ave, Mumbai",DC Fast Charger,0.13,6:00-22:00,9.81,96,Tesla,150,"CHAdeMO, Tesla",2010,No,3.5,5,Monthly,False,Mumbai,13.63,False,False,False,16,False,"CHAdeMO, Tesla",False
+EVS03519,19.013018,72.993463,"8871 Mumbai Ave, Mumbai",AC Level 1,0.15,9:00-18:00,12.43,69,Tesla,22,Type 2,2015,No,3.0,9,Monthly,False,Mumbai,10.45,False,False,False,11,False,Type 2,False
+EVS03524,19.024475,72.809206,"5979 Mumbai Ave, Mumbai",DC Fast Charger,0.29,9:00-18:00,7.0,50,EVgo,22,Tesla,2022,No,3.7,9,Quarterly,False,Mumbai,9.91,False,False,True,4,False,Tesla,False
+EVS03559,19.198579,72.857018,"5639 Mumbai Ave, Mumbai",DC Fast Charger,0.45,9:00-18:00,15.81,30,Greenlots,350,Tesla,2021,No,3.5,8,Annually,False,Mumbai,17.53,False,False,False,5,False,Tesla,False
+EVS03564,18.912933,72.930129,"2997 Mumbai Ave, Mumbai",AC Level 1,0.24,24/7,4.19,19,Ionity,50,Tesla,2021,Yes,4.2,9,Monthly,False,Mumbai,15.17,False,True,False,5,True,Tesla,False
+EVS03574,19.125236,72.899166,"6220 Mumbai Ave, Mumbai",AC Level 2,0.33,6:00-22:00,12.43,78,Ionity,50,"Tesla, CCS",2014,No,3.3,9,Annually,False,Mumbai,8.76,False,True,False,12,False,"Tesla, CCS",False
+EVS03586,19.019547,72.852551,"8095 Mumbai Ave, Mumbai",DC Fast Charger,0.3,6:00-22:00,1.68,87,Tesla,350,"Tesla, CCS",2015,No,3.9,6,Monthly,False,Mumbai,5.87,False,False,False,11,False,"Tesla, CCS",False
+EVS03590,19.169001,72.899602,"6690 Mumbai Ave, Mumbai",AC Level 1,0.49,24/7,6.11,98,EVgo,50,CCS,2010,Yes,4.9,3,Annually,False,Mumbai,13.63,False,True,False,16,True,CCS,False
+EVS03609,19.000774,72.902074,"7797 Mumbai Ave, Mumbai",AC Level 1,0.3,6:00-22:00,13.53,99,Tesla,50,Type 2,2011,No,3.8,6,Quarterly,False,Mumbai,5.08,False,True,False,15,False,Type 2,False
+EVS03625,19.167742,72.961916,"9431 Mumbai Ave, Mumbai",DC Fast Charger,0.46,9:00-18:00,6.47,88,Tesla,150,Type 2,2011,Yes,4.9,8,Quarterly,False,Mumbai,14.95,False,False,False,15,True,Type 2,False
+EVS03626,19.186202,72.906917,"9858 Mumbai Ave, Mumbai",AC Level 2,0.39,9:00-18:00,14.93,24,Ionity,50,"Type 2, Tesla",2012,Yes,3.3,3,Quarterly,False,Mumbai,15.56,False,True,False,14,True,"Type 2, Tesla",False
+EVS03670,19.132352,72.969868,"2331 Mumbai Ave, Mumbai",AC Level 2,0.37,24/7,16.82,70,ChargePoint,150,"CHAdeMO, CCS",2013,No,4.3,6,Quarterly,False,Mumbai,12.01,False,True,False,13,False,"CHAdeMO, CCS",False
+EVS03687,19.087799,72.994202,"5857 Mumbai Ave, Mumbai",DC Fast Charger,0.3,9:00-18:00,17.62,36,EVgo,150,Tesla,2015,No,4.5,9,Quarterly,False,Mumbai,10.86,False,False,False,11,False,Tesla,False
+EVS03690,18.906324,72.805745,"6298 Mumbai Ave, Mumbai",DC Fast Charger,0.49,9:00-18:00,6.19,88,Greenlots,150,Type 2,2010,Yes,4.0,1,Quarterly,False,Mumbai,18.5,False,False,False,16,True,Type 2,False
+EVS03713,18.974612,72.975988,"7812 Mumbai Ave, Mumbai",AC Level 2,0.11,9:00-18:00,1.06,32,ChargePoint,50,Tesla,2015,No,3.2,10,Annually,False,Mumbai,11.25,False,True,False,11,False,Tesla,False
+EVS03716,19.115592,72.839837,"6594 Mumbai Ave, Mumbai",AC Level 1,0.18,9:00-18:00,13.75,44,Tesla,50,"CHAdeMO, Type 2",2011,No,4.6,5,Quarterly,False,Mumbai,9.99,False,True,False,15,False,"CHAdeMO, Type 2",False
+EVS03722,18.932593,72.84115,"4459 Mumbai Ave, Mumbai",DC Fast Charger,0.16,24/7,0.96,15,ChargePoint,350,Tesla,2010,No,3.6,5,Annually,False,Mumbai,14.12,False,False,False,16,False,Tesla,False
+EVS03734,18.911805,72.874897,"749 Mumbai Ave, Mumbai",AC Level 1,0.16,24/7,9.64,33,Tesla,150,Tesla,2012,No,3.4,6,Annually,False,Mumbai,15.21,False,True,False,14,False,Tesla,False
+EVS03755,18.989565,72.823154,"3579 Mumbai Ave, Mumbai",AC Level 2,0.49,24/7,16.93,88,ChargePoint,50,Type 2,2015,No,5.0,4,Monthly,False,Mumbai,10.31,False,True,False,11,False,Type 2,False
+EVS03773,18.989921,72.873022,"3558 Mumbai Ave, Mumbai",AC Level 1,0.19,24/7,2.36,18,Ionity,150,"CHAdeMO, Type 2",2019,Yes,3.1,10,Annually,False,Mumbai,6.92,False,True,False,7,True,"CHAdeMO, Type 2",False
+EVS03786,18.997803,72.889269,"7976 Mumbai Ave, Mumbai",AC Level 2,0.25,6:00-22:00,14.84,52,Greenlots,150,"CHAdeMO, Tesla",2023,No,3.6,1,Monthly,False,Mumbai,5.54,False,True,False,3,False,"CHAdeMO, Tesla",False
+EVS03797,19.109929,72.984152,"6482 Mumbai Ave, Mumbai",AC Level 2,0.43,24/7,7.93,29,ChargePoint,22,"Tesla, Type 2",2010,Yes,4.9,9,Monthly,False,Mumbai,11.27,False,False,False,16,True,"Tesla, Type 2",False
+EVS03816,19.102573,72.912946,"7609 Mumbai Ave, Mumbai",DC Fast Charger,0.35,6:00-22:00,10.43,96,Ionity,22,"CHAdeMO, Tesla",2013,No,4.7,4,Monthly,False,Mumbai,6.38,False,False,True,13,False,"CHAdeMO, Tesla",False
+EVS03832,19.150739,72.930862,"9594 Mumbai Ave, Mumbai",DC Fast Charger,0.21,9:00-18:00,0.99,28,EVgo,22,"CHAdeMO, Tesla",2017,Yes,3.3,8,Quarterly,False,Mumbai,12.03,False,False,True,9,True,"CHAdeMO, Tesla",False
+EVS03857,18.98621,72.846568,"5333 Mumbai Ave, Mumbai",DC Fast Charger,0.36,9:00-18:00,7.16,36,EVgo,150,CCS,2020,No,3.8,5,Quarterly,False,Mumbai,8.78,False,False,False,6,False,CCS,False
+EVS03889,19.051882,72.994765,"94 Mumbai Ave, Mumbai",DC Fast Charger,0.33,6:00-22:00,9.56,96,Tesla,50,"CHAdeMO, CCS",2015,Yes,3.0,5,Quarterly,False,Mumbai,9.92,False,False,False,11,True,"CHAdeMO, CCS",False
+EVS03914,18.997143,72.81467,"941 Mumbai Ave, Mumbai",AC Level 1,0.28,6:00-22:00,15.38,54,Greenlots,22,"Type 2, CCS",2018,Yes,4.4,5,Annually,False,Mumbai,10.57,False,False,False,8,True,"Type 2, CCS",False
+EVS03933,18.975872,72.906611,"5174 Mumbai Ave, Mumbai",AC Level 2,0.36,9:00-18:00,5.45,42,Ionity,150,"CHAdeMO, Tesla",2018,Yes,4.6,7,Annually,False,Mumbai,7.87,False,True,False,8,True,"CHAdeMO, Tesla",False
+EVS03950,19.09706,72.924381,"3589 Mumbai Ave, Mumbai",DC Fast Charger,0.29,6:00-22:00,15.57,10,ChargePoint,350,Type 2,2015,No,4.8,1,Monthly,False,Mumbai,6.16,False,False,False,11,False,Type 2,False
+EVS03952,19.179719,72.925375,"1756 Mumbai Ave, Mumbai",DC Fast Charger,0.35,6:00-22:00,18.3,56,ChargePoint,50,"Tesla, CCS",2014,No,4.1,4,Annually,False,Mumbai,15.05,False,False,False,12,False,"Tesla, CCS",False
+EVS03960,19.194546,72.917887,"8497 Mumbai Ave, Mumbai",AC Level 2,0.16,6:00-22:00,19.95,46,Ionity,22,"Type 2, CHAdeMO",2022,Yes,3.7,6,Annually,False,Mumbai,16.57,False,False,False,4,True,"Type 2, CHAdeMO",False
+EVS03964,18.929856,72.915937,"4800 Mumbai Ave, Mumbai",DC Fast Charger,0.19,24/7,1.77,89,Greenlots,50,"Tesla, Type 2",2022,Yes,3.5,9,Quarterly,False,Mumbai,13.06,False,False,False,4,True,"Tesla, Type 2",False
+EVS04002,19.148918,72.913045,"6096 Mumbai Ave, Mumbai",AC Level 2,0.44,24/7,1.56,97,Greenlots,22,Tesla,2012,Yes,4.9,1,Quarterly,False,Mumbai,11.47,False,False,False,14,True,Tesla,False
+EVS04005,19.077469,72.841242,"3059 Mumbai Ave, Mumbai",AC Level 1,0.38,24/7,17.57,96,Tesla,22,CHAdeMO,2015,No,3.6,1,Quarterly,False,Mumbai,7.13,False,False,False,11,False,CHAdeMO,False
+EVS04006,18.929807,72.913814,"6398 Mumbai Ave, Mumbai",AC Level 2,0.37,6:00-22:00,12.99,18,Tesla,350,Type 2,2018,No,3.9,4,Monthly,False,Mumbai,13.04,False,True,False,8,False,Type 2,False
+EVS04017,19.084909,72.903696,"9935 Mumbai Ave, Mumbai",DC Fast Charger,0.32,24/7,1.1,13,Ionity,50,"Tesla, CCS",2014,Yes,4.1,6,Annually,False,Mumbai,4.29,False,False,False,12,True,"Tesla, CCS",False
+EVS04034,19.174253,72.838369,"704 Mumbai Ave, Mumbai",DC Fast Charger,0.42,6:00-22:00,12.35,35,Greenlots,150,"CHAdeMO, Type 2",2012,No,3.7,4,Monthly,False,Mumbai,15.64,False,False,False,14,False,"CHAdeMO, Type 2",False
+EVS04048,18.968115,72.801581,"5650 Mumbai Ave, Mumbai",AC Level 2,0.31,24/7,14.65,22,Tesla,150,"CCS, Type 2",2013,Yes,3.5,1,Quarterly,False,Mumbai,13.57,False,True,False,13,True,"CCS, Type 2",False
+EVS04055,19.074643,72.900838,"1117 Mumbai Ave, Mumbai",DC Fast Charger,0.34,9:00-18:00,4.23,36,ChargePoint,350,"CHAdeMO, Type 2",2023,Yes,4.4,1,Monthly,False,Mumbai,3.14,False,False,False,3,True,"CHAdeMO, Type 2",False
+EVS04058,19.004318,72.886581,"3994 Mumbai Ave, Mumbai",AC Level 2,0.23,9:00-18:00,18.96,98,Ionity,350,Type 2,2018,No,3.9,10,Monthly,False,Mumbai,4.91,False,True,False,8,False,Type 2,False
+EVS04110,18.948724,72.81195,"6719 Mumbai Ave, Mumbai",AC Level 1,0.41,24/7,9.89,72,EVgo,350,"Tesla, CHAdeMO",2010,Yes,3.7,3,Monthly,False,Mumbai,14.31,False,True,False,16,True,"Tesla, CHAdeMO",False
+EVS04114,19.043473,72.976307,"3254 Mumbai Ave, Mumbai",AC Level 1,0.43,24/7,15.46,43,Ionity,350,Tesla,2013,Yes,4.7,8,Quarterly,False,Mumbai,7.97,False,True,False,13,True,Tesla,False
+EVS04190,19.044283,72.847812,"5952 Mumbai Ave, Mumbai",AC Level 1,0.42,24/7,18.39,46,ChargePoint,50,Type 2,2017,Yes,3.8,10,Annually,False,Mumbai,5.55,False,True,False,9,True,Type 2,False
+EVS04194,19.12184,72.905195,"4520 Mumbai Ave, Mumbai",DC Fast Charger,0.41,9:00-18:00,10.99,64,ChargePoint,50,"Type 2, Tesla",2016,No,4.8,9,Monthly,False,Mumbai,8.4,False,False,False,10,False,"Type 2, Tesla",False
+EVS04202,19.036275,72.814735,"3479 Mumbai Ave, Mumbai",DC Fast Charger,0.36,9:00-18:00,3.24,89,Ionity,50,CHAdeMO,2017,Yes,4.4,5,Monthly,False,Mumbai,9.09,False,False,False,9,True,CHAdeMO,False
+EVS04203,19.066692,72.871364,"1218 Mumbai Ave, Mumbai",AC Level 1,0.43,9:00-18:00,2.39,66,Greenlots,22,Type 2,2017,No,3.0,2,Quarterly,False,Mumbai,3.81,False,False,False,9,False,Type 2,False
+EVS04220,19.066749,72.988944,"5194 Mumbai Ave, Mumbai",DC Fast Charger,0.2,6:00-22:00,7.11,36,Tesla,350,Type 2,2023,Yes,4.4,4,Annually,False,Mumbai,9.56,False,False,False,3,True,Type 2,False
+EVS04225,19.03649,72.876531,"5299 Mumbai Ave, Mumbai",DC Fast Charger,0.19,6:00-22:00,18.34,99,ChargePoint,22,"CCS, CHAdeMO",2013,Yes,4.4,1,Annually,False,Mumbai,2.76,False,False,True,13,True,"CCS, CHAdeMO",False
+EVS04228,19.039752,72.970209,"9537 Mumbai Ave, Mumbai",AC Level 2,0.21,24/7,13.91,100,Greenlots,350,CCS,2018,No,3.8,3,Annually,False,Mumbai,7.36,False,True,False,8,False,CCS,False
+EVS04250,18.976946,72.826433,"3809 Mumbai Ave, Mumbai",AC Level 1,0.23,6:00-22:00,0.62,74,EVgo,22,"Tesla, Type 2",2017,No,3.7,8,Monthly,False,Mumbai,10.98,False,False,False,9,False,"Tesla, Type 2",False
+EVS04276,19.194058,72.972673,"3305 Mumbai Ave, Mumbai",DC Fast Charger,0.3,24/7,3.97,11,Greenlots,50,CCS,2022,No,4.9,3,Annually,False,Mumbai,18.08,False,False,False,4,False,CCS,False
+EVS04278,18.986678,72.940184,"2958 Mumbai Ave, Mumbai",AC Level 2,0.11,6:00-22:00,1.63,41,Tesla,50,"Tesla, CHAdeMO",2018,No,4.6,3,Quarterly,False,Mumbai,7.84,False,True,False,8,False,"Tesla, CHAdeMO",False
+EVS04286,18.912866,72.908022,"1695 Mumbai Ave, Mumbai",AC Level 2,0.17,24/7,3.65,72,EVgo,350,"Tesla, Type 2",2019,Yes,3.5,3,Annually,False,Mumbai,14.87,False,True,False,7,True,"Tesla, Type 2",False
+EVS04297,18.900139,72.945997,"5347 Mumbai Ave, Mumbai",AC Level 1,0.25,6:00-22:00,13.88,77,ChargePoint,50,CCS,2012,Yes,4.4,8,Quarterly,False,Mumbai,16.95,False,True,False,14,True,CCS,False
+EVS04309,18.944555,72.954463,"5821 Mumbai Ave, Mumbai",AC Level 2,0.29,9:00-18:00,1.93,99,Greenlots,50,"Type 2, CCS",2011,Yes,3.3,10,Monthly,False,Mumbai,12.67,False,True,False,15,True,"Type 2, CCS",False
+EVS04310,18.939257,72.94605,"8150 Mumbai Ave, Mumbai",AC Level 2,0.43,24/7,5.19,77,Tesla,50,"Tesla, CHAdeMO",2023,Yes,3.2,4,Quarterly,False,Mumbai,12.84,False,True,False,3,True,"Tesla, CHAdeMO",False
+EVS04386,19.130302,72.816341,"8852 Mumbai Ave, Mumbai",AC Level 2,0.3,9:00-18:00,13.42,77,Greenlots,350,"Tesla, Type 2",2017,Yes,3.2,2,Annually,False,Mumbai,12.86,False,True,False,9,True,"Tesla, Type 2",False
+EVS04394,19.1815,72.80239,"5630 Mumbai Ave, Mumbai",DC Fast Charger,0.15,9:00-18:00,12.9,32,Ionity,350,CCS,2010,No,3.8,5,Annually,False,Mumbai,18.22,False,False,False,16,False,CCS,False
+EVS04414,18.933453,72.946009,"7762 Mumbai Ave, Mumbai",AC Level 1,0.23,6:00-22:00,5.35,64,Tesla,150,"Type 2, CCS",2016,Yes,4.1,6,Monthly,False,Mumbai,13.44,False,True,False,10,True,"Type 2, CCS",False
+EVS04423,19.131662,72.823909,"8999 Mumbai Ave, Mumbai",DC Fast Charger,0.29,24/7,19.18,54,Greenlots,350,Type 2,2013,No,4.4,3,Annually,False,Mumbai,12.44,False,False,False,13,False,Type 2,False
+EVS04435,19.01156,72.913338,"5291 Mumbai Ave, Mumbai",DC Fast Charger,0.21,9:00-18:00,0.57,95,Greenlots,50,Type 2,2022,Yes,4.9,2,Quarterly,False,Mumbai,4.1,False,False,False,4,True,Type 2,False
+EVS04438,18.920643,72.825344,"8335 Mumbai Ave, Mumbai",DC Fast Charger,0.23,9:00-18:00,11.3,89,ChargePoint,22,"Tesla, Type 2",2015,No,3.1,8,Annually,False,Mumbai,16.07,False,False,True,11,False,"Tesla, Type 2",False
+EVS04446,18.984789,72.80702,"5956 Mumbai Ave, Mumbai",AC Level 2,0.31,9:00-18:00,14.4,44,Greenlots,350,"Tesla, CHAdeMO",2023,Yes,3.6,9,Annually,False,Mumbai,11.99,False,True,False,3,True,"Tesla, CHAdeMO",False
+EVS04454,19.029429,72.938873,"5139 Mumbai Ave, Mumbai",AC Level 1,0.4,24/7,15.87,16,Greenlots,22,"CHAdeMO, Tesla",2012,No,3.1,7,Monthly,False,Mumbai,4.45,False,False,False,14,False,"CHAdeMO, Tesla",False
+EVS04463,19.193082,72.864098,"1050 Mumbai Ave, Mumbai",AC Level 2,0.41,24/7,10.47,18,Ionity,22,CCS,2019,No,3.4,5,Monthly,False,Mumbai,16.75,False,False,False,7,False,CCS,False
+EVS04469,19.093999,72.875078,"4343 Mumbai Ave, Mumbai",AC Level 2,0.42,24/7,9.66,83,Ionity,50,"Tesla, CCS",2011,No,4.4,10,Quarterly,False,Mumbai,5.93,False,True,False,15,False,"Tesla, CCS",False
+EVS04474,18.970243,72.821805,"7406 Mumbai Ave, Mumbai",DC Fast Charger,0.2,6:00-22:00,7.29,77,EVgo,22,CCS,2018,No,5.0,6,Annually,False,Mumbai,11.85,False,False,True,8,False,CCS,False
+EVS04484,19.064171,72.826872,"4757 Mumbai Ave, Mumbai",AC Level 2,0.36,6:00-22:00,2.77,91,Greenlots,22,CCS,2021,Yes,4.1,6,Annually,False,Mumbai,7.99,False,False,False,5,True,CCS,False
+EVS04575,18.92476,72.841822,"8808 Mumbai Ave, Mumbai",DC Fast Charger,0.2,9:00-18:00,18.04,90,EVgo,150,CCS,2016,No,4.9,2,Monthly,False,Mumbai,14.87,False,False,False,10,False,CCS,False
+EVS04582,19.007379,72.82671,"1137 Mumbai Ave, Mumbai",AC Level 1,0.39,6:00-22:00,17.72,75,Tesla,350,CCS,2023,No,4.8,1,Annually,False,Mumbai,8.9,False,True,False,3,False,CCS,False
+EVS04597,19.067607,72.914306,"4964 Mumbai Ave, Mumbai",AC Level 1,0.32,9:00-18:00,13.19,93,Greenlots,350,CHAdeMO,2017,Yes,3.6,3,Monthly,False,Mumbai,2.76,False,True,False,9,True,CHAdeMO,False
+EVS04628,19.046336,72.842209,"4530 Mumbai Ave, Mumbai",AC Level 2,0.42,9:00-18:00,14.07,11,ChargePoint,150,CCS,2018,No,4.2,1,Annually,False,Mumbai,6.14,False,True,False,8,False,CCS,False
+EVS04653,18.983752,72.981483,"2486 Mumbai Ave, Mumbai",DC Fast Charger,0.13,6:00-22:00,3.02,72,Ionity,150,CHAdeMO,2020,No,4.7,4,Monthly,False,Mumbai,11.0,False,False,False,6,False,CHAdeMO,False
+EVS04675,18.902044,72.834555,"9895 Mumbai Ave, Mumbai",AC Level 1,0.29,6:00-22:00,19.14,18,Ionity,350,"CHAdeMO, Tesla",2022,Yes,3.3,3,Annually,False,Mumbai,17.49,False,True,False,4,True,"CHAdeMO, Tesla",False
+EVS04688,18.920116,72.999732,"2921 Mumbai Ave, Mumbai",AC Level 2,0.21,24/7,4.55,72,Greenlots,50,"CCS, Type 2",2022,No,3.6,6,Monthly,False,Mumbai,17.49,False,True,False,4,False,"CCS, Type 2",False
+EVS04737,19.030663,72.830753,"4698 Mumbai Ave, Mumbai",AC Level 1,0.16,6:00-22:00,1.49,87,EVgo,22,"CCS, Type 2",2017,No,4.4,1,Annually,False,Mumbai,7.55,False,False,False,9,False,"CCS, Type 2",False
+EVS04742,19.144636,72.907798,"985 Mumbai Ave, Mumbai",AC Level 2,0.46,9:00-18:00,4.29,15,Tesla,350,Tesla,2014,Yes,3.7,9,Quarterly,False,Mumbai,10.95,False,True,False,12,True,Tesla,False
+EVS04762,19.156275,72.889338,"5379 Mumbai Ave, Mumbai",AC Level 1,0.38,9:00-18:00,11.03,52,Ionity,50,Type 2,2015,Yes,4.3,6,Annually,False,Mumbai,12.27,False,True,False,11,True,Type 2,False
+EVS04788,19.172066,72.978698,"9414 Mumbai Ave, Mumbai",AC Level 1,0.47,9:00-18:00,16.4,94,ChargePoint,350,CHAdeMO,2015,No,3.3,5,Annually,False,Mumbai,16.2,False,True,False,11,False,CHAdeMO,False
+EVS04819,19.106628,72.878438,"701 Mumbai Ave, Mumbai",AC Level 2,0.35,6:00-22:00,3.98,82,Greenlots,350,CHAdeMO,2011,No,3.1,2,Monthly,False,Mumbai,7.09,False,True,False,15,False,CHAdeMO,False
+EVS04824,18.914046,72.893853,"4068 Mumbai Ave, Mumbai",AC Level 2,0.48,6:00-22:00,4.36,35,Tesla,50,CCS,2018,Yes,4.1,10,Monthly,False,Mumbai,14.74,False,True,False,8,True,CCS,False
+EVS04829,18.995402,72.850566,"4996 Mumbai Ave, Mumbai",DC Fast Charger,0.3,24/7,9.16,56,Ionity,350,"Type 2, Tesla",2019,Yes,4.9,9,Quarterly,False,Mumbai,7.74,False,False,False,7,True,"Type 2, Tesla",False
+EVS04837,19.189906,72.880626,"3456 Mumbai Ave, Mumbai",DC Fast Charger,0.24,6:00-22:00,15.99,61,Ionity,150,Type 2,2012,No,4.1,10,Quarterly,False,Mumbai,16.09,False,False,False,14,False,Type 2,False
+EVS04868,18.908534,72.886695,"3365 Mumbai Ave, Mumbai",DC Fast Charger,0.18,9:00-18:00,4.14,89,EVgo,350,Type 2,2013,No,3.5,2,Quarterly,False,Mumbai,15.4,False,False,False,13,False,Type 2,False
+EVS04875,18.95147,72.998027,"9191 Mumbai Ave, Mumbai",AC Level 2,0.47,6:00-22:00,17.62,63,Ionity,350,"Type 2, CHAdeMO",2020,Yes,3.9,4,Quarterly,False,Mumbai,14.71,False,True,False,6,True,"Type 2, CHAdeMO",False
+EVS04883,18.900019,72.969403,"9068 Mumbai Ave, Mumbai",AC Level 2,0.31,24/7,19.98,84,Greenlots,350,"CHAdeMO, Tesla",2023,No,4.8,5,Annually,False,Mumbai,17.82,False,True,False,3,False,"CHAdeMO, Tesla",False
+EVS04899,19.0478,72.827922,"1008 Mumbai Ave, Mumbai",AC Level 1,0.13,24/7,6.56,37,Ionity,150,Type 2,2023,No,3.7,8,Quarterly,False,Mumbai,7.64,False,True,False,3,False,Type 2,False
+EVS04925,18.98647,72.994312,"5131 Mumbai Ave, Mumbai",DC Fast Charger,0.23,6:00-22:00,6.58,85,EVgo,150,"Type 2, Tesla",2013,No,4.6,2,Monthly,False,Mumbai,11.9,False,False,False,13,False,"Type 2, Tesla",False
+EVS04946,19.032318,72.902385,"7776 Mumbai Ave, Mumbai",AC Level 1,0.2,9:00-18:00,17.13,68,Tesla,350,CHAdeMO,2011,Yes,3.0,6,Monthly,False,Mumbai,1.58,False,True,False,15,True,CHAdeMO,False
+EVS04967,19.020302,72.811961,"3323 Mumbai Ave, Mumbai",AC Level 2,0.11,6:00-22:00,4.52,71,ChargePoint,150,"CHAdeMO, Tesla",2019,Yes,4.3,3,Quarterly,False,Mumbai,9.76,False,True,False,7,True,"CHAdeMO, Tesla",False
+EVS04982,19.05452,72.815813,"9112 Mumbai Ave, Mumbai",DC Fast Charger,0.2,24/7,6.22,34,EVgo,150,CCS,2020,Yes,4.1,9,Monthly,False,Mumbai,8.96,False,False,False,6,True,CCS,False
+EVS04986,18.956798,72.929714,"2412 Mumbai Ave, Mumbai",AC Level 2,0.12,24/7,14.47,68,Ionity,350,"Tesla, CCS",2015,No,4.1,3,Annually,False,Mumbai,10.43,False,True,False,11,False,"Tesla, CCS",False
+EVS04987,18.998066,72.930494,"3480 Mumbai Ave, Mumbai",AC Level 1,0.29,24/7,10.36,13,Greenlots,150,Tesla,2017,Yes,3.7,10,Monthly,False,Mumbai,6.23,False,True,False,9,True,Tesla,False
+EVS04990,19.099418,72.888266,"2065 Mumbai Ave, Mumbai",AC Level 2,0.33,6:00-22:00,14.36,76,Greenlots,350,CCS,2012,Yes,3.7,9,Quarterly,False,Mumbai,6.03,False,True,False,14,True,CCS,False

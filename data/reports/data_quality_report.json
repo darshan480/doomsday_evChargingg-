@@ -1,0 +1,158 @@
+{
+  "source_file": "detailed_ev_charging_stations.csv",
+  "dataset_nature_notice": "Dataset appears synthetic/demonstration-oriented. It contains static metadata only (no timestamps, real queues, live outages, or road networks). Records are flagged, never altered.",
+  "record_count": 5000,
+  "column_count": 17,
+  "columns": [
+    "Station ID",
+    "Latitude",
+    "Longitude",
+    "Address",
+    "Charger Type",
+    "Cost (USD/kWh)",
+    "Availability",
+    "Distance to City (km)",
+    "Usage Stats (avg users/day)",
+    "Station Operator",
+    "Charging Capacity (kW)",
+    "Connector Types",
+    "Installation Year",
+    "Renewable Energy Source",
+    "Reviews (Rating)",
+    "Parking Spots",
+    "Maintenance Frequency"
+  ],
+  "missing_values_total": 0,
+  "missing_by_column": {
+    "Station ID": 0,
+    "Latitude": 0,
+    "Longitude": 0,
+    "Address": 0,
+    "Charger Type": 0,
+    "Cost (USD/kWh)": 0,
+    "Availability": 0,
+    "Distance to City (km)": 0,
+    "Usage Stats (avg users/day)": 0,
+    "Station Operator": 0,
+    "Charging Capacity (kW)": 0,
+    "Connector Types": 0,
+    "Installation Year": 0,
+    "Renewable Energy Source": 0,
+    "Reviews (Rating)": 0,
+    "Parking Spots": 0,
+    "Maintenance Frequency": 0
+  },
+  "duplicate_rows": 0,
+  "duplicate_station_ids": 0,
+  "invalid_coordinate_rows": 0,
+  "latitude_range": [
+    -89.68085,
+    89.464534
+  ],
+  "longitude_range": [
+    -178.870028,
+    179.664661
+  ],
+  "synthetic_random_city_rows": 500,
+  "validated_real_city_rows": 4500,
+  "real_city_count": 15,
+  "mumbai_demo_rows": 315,
+  "geo_outlier_rows_gt_25km": 0,
+  "ac_above_22kw_rows": 2595,
+  "dc_fast_at_or_below_22kw_rows": 398,
+  "city_station_counts": {
+    "Bangkok": 314,
+    "Beijing": 319,
+    "Berlin": 292,
+    "Cape Town": 314,
+    "Chicago": 308,
+    "Dubai": 296,
+    "Los Angeles": 286,
+    "Mexico City": 321,
+    "Moscow": 281,
+    "Mumbai": 315,
+    "San Francisco": 324,
+    "Seoul": 299,
+    "Sydney": 295,
+    "S\u00e3o Paulo": 279,
+    "Toronto": 257
+  },
+  "categorical_distributions": {
+    "Charger Type": {
+      "AC Level 2": 1764,
+      "AC Level 1": 1638,
+      "DC Fast Charger": 1598
+    },
+    "Availability": {
+      "24/7": 1681,
+      "6:00-22:00": 1673,
+      "9:00-18:00": 1646
+    },
+    "Station Operator": {
+      "Tesla": 1029,
+      "ChargePoint": 1004,
+      "EVgo": 1002,
+      "Greenlots": 987,
+      "Ionity": 978
+    },
+    "Charging Capacity (kW)": {
+      "150": 1283,
+      "350": 1256,
+      "50": 1256,
+      "22": 1205
+    },
+    "Renewable Energy Source": {
+      "Yes": 2566,
+      "No": 2434
+    },
+    "Maintenance Frequency": {
+      "Quarterly": 1679,
+      "Monthly": 1678,
+      "Annually": 1643
+    }
+  },
+  "numeric_summary": {
+    "Cost (USD/kWh)": {
+      "min": 0.1,
+      "median": 0.3,
+      "mean": 0.3,
+      "max": 0.5
+    },
+    "Distance to City (km)": {
+      "min": 0.5,
+      "median": 10.19,
+      "mean": 10.2,
+      "max": 20.0
+    },
+    "Usage Stats (avg users/day)": {
+      "min": 10.0,
+      "median": 56.0,
+      "mean": 55.45,
+      "max": 100.0
+    },
+    "Charging Capacity (kW)": {
+      "min": 22.0,
+      "median": 150.0,
+      "mean": 144.27,
+      "max": 350.0
+    },
+    "Installation Year": {
+      "min": 2010.0,
+      "median": 2017.0,
+      "mean": 2016.57,
+      "max": 2023.0
+    },
+    "Reviews (Rating)": {
+      "min": 3.0,
+      "median": 4.0,
+      "mean": 3.99,
+      "max": 5.0
+    },
+    "Parking Spots": {
+      "min": 1.0,
+      "median": 5.0,
+      "mean": 5.52,
+      "max": 10.0
+    }
+  }
+}

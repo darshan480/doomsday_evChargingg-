@@ -252,18 +252,24 @@ def run_scenario(
     forced_failed_ids = set(p.get("forced_failed_ids", []))
     extra_stations_df = p.get("extra_stations_df")
 
-    stations_df = get_city_stations(city)
-    if extra_stations_df is not None and len(extra_stations_df) > 0:
-        stations_df = pd.concat([stations_df, extra_stations_df], ignore_index=True)
+    base_stations_df = get_city_stations(city)
 
-    # Seed-deterministic disaster + driver generation (identical across policies)
+    # Seed-deterministic disaster + driver generation on base city (never shifted by extra_stations_df)
     rng = np.random.default_rng(seed)
-    initial_failed = _generate_initial_failures(
-        stations_df, scenario, rng, blackout_radius_km, forced_failed_ids
+    base_failed = _generate_initial_failures(
+        base_stations_df, scenario, rng, blackout_radius_km, forced_failed_ids
     )
     drivers_df = _generate_drivers(
-        stations_df, scenario, rng, arrival_share, evac_surge, evac_shift_km
+        base_stations_df, scenario, rng, arrival_share, evac_surge, evac_shift_km
     )
+
+    if extra_stations_df is not None and len(extra_stations_df) > 0:
+        stations_df = pd.concat([base_stations_df, extra_stations_df], ignore_index=True)
+        extra_failed = extra_stations_df["Station ID"].isin(forced_failed_ids).to_numpy(dtype=bool)
+        initial_failed = np.concatenate([base_failed, extra_failed])
+    else:
+        stations_df = base_stations_df
+        initial_failed = base_failed
 
     open_mask = is_open_at_hour(stations_df["Availability"], start_hour)
     spots = stations_df["Parking Spots"].to_numpy(dtype=int)
